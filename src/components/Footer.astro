@@ -1,0 +1,60 @@
+---
+import dark from '../assets/brand/logo-horizontal-on-dark.svg?url';
+import light from '../assets/brand/logo-horizontal-on-light.svg?url';
+import { downloadHref, site } from '../config/site';
+import { chrome, type Lang } from '../content/chrome';
+import Fact from './Fact.astro';
+
+interface Props { lang: Lang; path: string; hasBangla: boolean }
+const { lang, path, hasBangla } = Astro.props;
+const t = chrome[lang];
+const base = lang === 'bn' ? '/bn' : '';
+const groups = [
+  { title: t.product, links: [[`${base}/#features`, t.features], [`${base}/safety/`, t.safety], [downloadHref(lang), t.download]] },
+  { title: t.helpGroup, links: [[`${base}/help/`, t.helpCentre], [`${base}/delete-account/`, t.deleteAccount], [`${base}/help/#contact`, t.contact]] },
+  { title: t.legal, links: [['/privacy/', t.privacy], ['/terms/', t.terms], ['/community-rules/', t.rules]] },
+];
+---
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <picture><source srcset={dark} media="(prefers-color-scheme: dark)" /><img src={light} alt="Groupify" width="176" height="40" loading="lazy" /></picture>
+        <p lang="en">{site.tagline}</p>
+      </div>
+      {groups.map((group) => (
+        <nav aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul>{group.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="bottom">
+      <p>© {new Date().getFullYear()} <Fact value={site.developerName} /></p>
+      <p class="more">
+        {site.facebookUrl && <a href={site.facebookUrl}>Facebook</a>}
+        {lang === 'en'
+          ? <a class="bn" href={hasBangla ? `/bn${path}` : '/bn/'} lang="bn" hreflang="bn">বাংলা</a>
+          : <a href={path} lang="en" hreflang="en">English</a>}
+      </p>
+      <p class="maps">{t.maps} <a href="https://openfreemap.org" lang="en">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" lang="en">OpenMapTiles</a>, {t.mapData} <a href="https://www.openstreetmap.org/copyright" lang="en">OpenStreetMap</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--panel); padding-block: clamp(3rem, 6vw, 5rem) 2.5rem; font-size: 1rem; }
+  .top { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+  .brand { grid-column: 1 / -1; }
+  .brand p { margin-top: 0.75rem; font-weight: 700; }
+  h2 { font: 700 1rem/1.4 var(--sans); }
+  ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  li a { display: inline-block; padding-block: 0.4rem; color: var(--muted); text-decoration: none; }
+  li a:hover { color: var(--text); text-decoration: underline; }
+  .bottom { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
+  .bottom a { color: inherit; }
+  .more { display: flex; gap: 1.5rem; margin-left: auto; }
+  .bn { font-family: 'Bangla Label', var(--sans); font-weight: 700; }
+  .maps { flex-basis: 100%; }
+  @media (min-width: 56rem) { .top { grid-template-columns: 2fr 1fr 1fr 1fr; } .brand { grid-column: auto; } }
+</style>

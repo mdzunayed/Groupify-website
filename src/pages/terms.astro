@@ -1,0 +1,94 @@
+---
+import Fact from '../components/Fact.astro';
+import MailTo from '../components/MailTo.astro';
+import { site } from '../config/site';
+import Doc from '../layouts/Doc.astro';
+
+const contents = [
+  ['who', 'Who may use Groupify'], ['account', 'Your account'], ['riding', 'Riding is your responsibility'], ['emergency', 'Not an emergency service'],
+  ['maps', 'Maps and positions'], ['content', 'What you share'], ['closing', 'Closing an account'], ['service', 'The service'],
+  ['liability', 'Liability'], ['law', 'Governing law'], ['changes', 'Changes'], ['contact', 'Contact'], ['bangla', 'বাংলা সারাংশ'],
+] as const;
+---
+<Doc title="Groupify Terms" path="/terms/" updated={site.updated.terms} contents={contents} dataRules
+  description="The rules for using Groupify: your account, safe riding, what you share, and what the app cannot do.">
+  <Fragment slot="intro"><p>These terms are an agreement between you and <Fact value={site.developerName} />, who runs Groupify. You accept them, together with the <a href="/community-rules/">community rules</a>, when you create an account. If they change in an important way, the app asks you again.</p></Fragment>
+
+  <section id="who">
+    <h2>Who may use Groupify</h2>
+    <p>You must be at least {site.minimumAge} years old. Use Groupify only where the law allows it.</p>
+  </section>
+
+  <section id="account">
+    <h2>Your account</h2>
+    <ul>
+      <li>Give a name your group can recognise. Do not pretend to be somebody else.</li>
+      <li>Keep your password to yourself. We never ask for it.</li>
+      <li>You are responsible for what happens through your account. If you think somebody else uses it, write to us.</li>
+    </ul>
+  </section>
+
+  <section id="riding">
+    <h2>Riding is your responsibility</h2>
+    <p>You decide how, where and whether you ride. Follow traffic law, hold the licence and insurance you need, and wear a helmet. Do not use your phone while you ride. A route, a stop, or a Leader's message in Groupify never replaces your own judgement or a road sign.</p>
+  </section>
+
+  <section id="emergency">
+    <h2>Not an emergency service</h2>
+    <p class="important">Groupify is not an emergency service. SOS alerts riders on your ride through the app and may not arrive without signal. In an emergency in Bangladesh, call {site.emergencyNumber}.</p>
+  </section>
+
+  <section id="maps">
+    <h2>Maps and positions</h2>
+    <p>Maps, routes, distances, arrival estimates and riders' positions can be wrong, late or missing. They depend on your phone, the network and other services. Do not rely on them where a mistake could be dangerous.</p>
+  </section>
+
+  <section id="content">
+    <h2>What you share</h2>
+    <ul>
+      <li>Your messages, pictures, communities and routes stay yours.</li>
+      <li>You allow us to store them and show them to the people you share them with, only to run Groupify.</li>
+      <li>Share only what you have the right to share, and follow the <a href="/community-rules/">community rules</a>.</li>
+      <li>We may remove content that breaks these terms or the law.</li>
+    </ul>
+    <p>The <a href="/privacy/">privacy policy</a> says how we use personal data.</p>
+  </section>
+
+  <section id="closing">
+    <h2>Closing an account</h2>
+    <p>You can <a href="/delete-account/">delete your account</a> at any time. We may limit or close an account that breaks these terms, puts others in danger or misuses the service. Groupify has no phone number or email address for you, so write to us if this happens. We then tell you why, unless the law stops us, and look at it again if you ask.</p>
+  </section>
+
+  <section id="service">
+    <h2>The service</h2>
+    <p>We may change, pause or end parts of Groupify. It may sometimes not work. When we plan to end the service, we say so on this website beforehand where we can.</p>
+  </section>
+
+  <section id="liability">
+    <h2>Liability</h2>
+    <p><span class="unknown">[LAWYER TO CONFIRM]</span></p>
+    <p>Draft: We provide Groupify as it is. As far as the law allows, we are not responsible for loss that comes from riding, from other people's actions, or from maps, positions or alerts that are wrong, late or missing. Nothing in these terms limits a right or a responsibility that the law does not let us limit.</p>
+  </section>
+
+  <section id="law">
+    <h2>Governing law</h2>
+    <p><span class="unknown">[LAWYER TO CONFIRM]</span></p>
+    <p>Draft: The law of Bangladesh applies to these terms, and the courts of Bangladesh decide disputes. Please write to us first, so that we can try to solve the problem together.</p>
+  </section>
+
+  <section id="changes">
+    <h2>Changes</h2>
+    <p>When we change these terms, we update the date at the top. Before an important change applies, we also say so in the app's update notes on Google Play. If you do not agree with it, you can delete your account.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><Fact value={site.developerName} />, <Fact value={site.address} />. Email: <MailTo subject="Groupify terms" />.</p>
+  </section>
+
+  <section id="bangla" lang="bn">
+    <h2>বাংলা সারাংশ</h2>
+    <p>Groupify ব্যবহার করতে বয়স কমপক্ষে {site.minimumAge.toLocaleString('bn-BD')} বছর হতে হবে। ট্রাফিক আইন মেনে নিরাপদে চালানো আপনার নিজের দায়িত্ব। ম্যাপ ও অবস্থান ভুল বা দেরিতে আসতে পারে। Groupify কোনো জরুরি সেবা নয়। বাংলাদেশে জরুরি অবস্থায় ৯৯৯ নম্বরে কল করুন।</p>
+    <p>এটি শুধু একটি সারাংশ (খসড়া অনুবাদ)। ইংরেজি লেখাটিই প্রযোজ্য।</p>
+  </section>
+</Doc>

@@ -1,0 +1,30 @@
+{
+  "name": "groupify-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "fonts": "node scripts/build-fonts.mjs",
+    "share-image": "node scripts/build-share-image.mjs",
+    "check-site": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/noto-sans-bengali": "6.0.0",
+    "lighthouse": "13.9.1",
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.6",
+    "subset-font": "2.10.0",
+    "typescript": "6.0.3"
+  }
+}

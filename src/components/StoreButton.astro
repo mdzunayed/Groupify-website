@@ -1,0 +1,10 @@
+---
+/** The way to the app: Google Play once the listing is live, and until then the plain truth. */
+import { site } from '../config/site';
+import { chrome, type Lang } from '../content/chrome';
+interface Props { lang: Lang }
+const t = chrome[Astro.props.lang];
+---
+{site.playStoreUrl
+  ? <a class="button" href={site.playStoreUrl}>{t.getOnPlay}</a>
+  : <p class="button waiting">{t.comingSoon}</p>}

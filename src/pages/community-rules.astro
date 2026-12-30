@@ -1,0 +1,57 @@
+---
+import MailTo from '../components/MailTo.astro';
+import { site } from '../config/site';
+import Doc from '../layouts/Doc.astro';
+
+const contents = [['not-allowed', 'What is not allowed'], ['leaders', 'If you lead a group'], ['report', 'How to report'], ['after', 'What happens after a report'], ['bangla', 'বাংলা সারাংশ']] as const;
+const template = 'Who or what I am reporting (username or rider name): \nCommunity and ride: \nDate and time: \nWhat happened: \n\nYou can add a screenshot.';
+---
+<Doc title="Community rules" path="/community-rules/" updated={site.updated.communityRules} contents={contents}
+  description="What is not allowed on Groupify, how to report a rider or a message, and what happens next.">
+  <Fragment slot="intro"><p>Groupify is for people who look out for each other on the road. These rules apply to names, pictures, communities, rides, routes and messages, and to how you use live location and SOS.</p></Fragment>
+
+  <section id="not-allowed">
+    <h2>What is not allowed</h2>
+    <ul>
+      <li><strong>Threats and violence.</strong> Do not threaten anyone, or praise or plan harm.</li>
+      <li><strong>Hate.</strong> Do not attack people for their religion, ethnicity, nationality, gender, sexual orientation, disability or illness.</li>
+      <li><strong>Harassment.</strong> Do not bully, insult again and again, or share private information about somebody.</li>
+      <li><strong>Sexual content.</strong> Do not post it. Any sexual content that involves a child is reported to the authorities.</li>
+      <li><strong>Following or tracking somebody without their consent.</strong> Live location is for riding together. Do not use it to follow, watch or find a person who has not agreed, and do not pressure anyone to share.</li>
+      <li><strong>False SOS.</strong> Send SOS only when you need help.</li>
+      <li><strong>Unsafe or illegal riding.</strong> Do not plan or encourage street racing, stunts on public roads, riding drunk or breaking traffic law.</li>
+      <li><strong>Pretending and cheating.</strong> Do not pose as another person or group, send spam, or run scams.</li>
+      <li><strong>Anything illegal,</strong> such as selling drugs, weapons or stolen vehicles.</li>
+    </ul>
+  </section>
+
+  <section id="leaders">
+    <h2>If you lead a group</h2>
+    <p>Share invite codes only with people you want in the group. Plan stops, and keep to a pace that everyone can ride safely. Act when a member breaks these rules, and report it to us.</p>
+  </section>
+
+  <section id="report">
+    <h2>How to report</h2>
+    <p>In the app, tap a chat message, or the menu beside a rider, then <strong>Report message</strong> or <strong>Report rider</strong>. You can also <a href="/help/#report">block a rider</a> there.</p>
+    <p>Or email us and say who or what it is about, in which community or ride, and what happened. A screenshot helps.</p>
+    <p><MailTo class="button" label="Email a report" subject="Groupify report" body={template} /></p>
+    <p class="important">If somebody is in danger now, do not wait for us. In Bangladesh, call {site.emergencyNumber}.</p>
+  </section>
+
+  <section id="after">
+    <h2>What happens after a report</h2>
+    <ol>
+      <li>A person reads it and looks at what was reported.</li>
+      <li>If a rule was broken, we can remove the content, warn the rider, or limit or close the account.</li>
+      <li>We do not tell the other person who reported them. If you reported by email, we answer you there. The app cannot show an answer yet.</li>
+      <li>If the law requires it, or somebody is in serious danger, we contact the authorities.</li>
+    </ol>
+    <p>If we act against your account and you think we are wrong, <MailTo label="write to us" subject="My Groupify account was limited" />, and we will look again.</p>
+  </section>
+
+  <section id="bangla" lang="bn">
+    <h2>বাংলা সারাংশ</h2>
+    <p>হুমকি, ঘৃণা, হয়রানি, যৌন বিষয়বস্তু, অনুমতি ছাড়া কাউকে অনুসরণ করা, মিথ্যা SOS আর রাস্তায় রেস বা বেআইনি রাইডিং নিষেধ। নিয়ম ভাঙা হলে অ্যাপ থেকে রিপোর্ট করুন বা আমাদের ইমেইলে জানান। কেউ বিপদে থাকলে আগে ৯৯৯ নম্বরে কল করুন।</p>
+    <p>এটি শুধু একটি সারাংশ (খসড়া অনুবাদ)। ইংরেজি লেখাটিই প্রযোজ্য।</p>
+  </section>
+</Doc>

@@ -1,0 +1,14 @@
+---
+/** The support address, as a link once it is known. `label` shows a button's words instead of the address. */
+import { isPlaceholder, site } from '../config/site';
+interface Props { subject?: string; body?: string; label?: string; class?: string }
+const { subject, body, label, class: className } = Astro.props;
+const known = !isPlaceholder(site.supportEmail);
+const query = [subject && `subject=${encodeURIComponent(subject)}`, body && `body=${encodeURIComponent(body)}`].filter(Boolean).join('&');
+const href = `mailto:${site.supportEmail}${query && `?${query}`}`;
+---
+{known
+  ? <a href={href} class={className}>{label ?? site.supportEmail}</a>
+  : label
+    ? <span class={className}>{label}&nbsp;<span class="unknown">{site.supportEmail}</span></span>
+    : <span class="unknown">{site.supportEmail}</span>}

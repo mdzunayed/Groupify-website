@@ -1,0 +1,91 @@
+---
+import Fact from '../../components/Fact.astro';
+import MailTo from '../../components/MailTo.astro';
+import { site } from '../../config/site';
+import Doc from '../../layouts/Doc.astro';
+const contents = [['sign-in', 'সাইন ইন'], ['invite', 'আমন্ত্রণ কোড দিয়ে যোগ দেওয়া'], ['report', 'রাইডারকে রিপোর্ট বা ব্লক করা'], ['permission', 'লোকেশনের অনুমতি'], ['screen-off', 'স্ক্রিন বন্ধ হলে শেয়ার থেমে যায়'], ['notifications', 'নোটিফিকেশন'], ['maps', 'ফোনে রাখা ম্যাপ'], ['delete', 'অ্যাকাউন্ট মোছা'], ['contact', 'যোগাযোগ']] as const;
+const code = { sms: 'ফোনে SMS-এ আসা কোড', email: 'ইমেইলে আসা কোড', none: '', '[LOGIN METHOD]': '[LOGIN METHOD]' }[site.loginMethod];
+const days = site.keep.recoveryDays.toLocaleString('bn-BD');
+---
+<Doc title="সাহায্য" path="/help/" lang="bn" hasBangla contents={contents}
+  description="সাইন ইন, আমন্ত্রণ কোড, লোকেশনের অনুমতি, ব্যাটারি সাশ্রয়, নোটিফিকেশন, ফোনে রাখা ম্যাপ আর অ্যাকাউন্ট মোছা নিয়ে সাহায্য।">
+  <section id="sign-in">
+    <h2>সাইন ইন</h2>
+    <p>ইউজারনেম ও পাসওয়ার্ড দিন{code && <>, তারপর <Fact value={code} /> দিয়ে নিশ্চিত করুন</>}। ইউজারনেমে ৩ থেকে ৩২টি ইংরেজি অক্ষর, সংখ্যা বা আন্ডারস্কোর থাকে। পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের।</p>
+    <ul>
+      <li><strong lang="en">“Username or password is incorrect.”</strong> পাসওয়ার্ডে ফাঁকা জায়গা ও বড় হাতের অক্ষর মিলিয়ে দেখুন। ইউজারনেমে বড় বা ছোট হাতের অক্ষরে কোনো পার্থক্য হয় না।</li>
+      <li><strong lang="en">“Too many attempts.”</strong> ১৫ মিনিট পর্যন্ত অপেক্ষা করে আবার চেষ্টা করুন।</li>
+      <li><strong>পাসওয়ার্ড ভুলে গেছেন।</strong> Groupify-এর কাছে আপনার ফোন নম্বর বা ইমেইল নেই, তাই নতুন পাসওয়ার্ড পাঠাতে পারে না। ইউজারনেম জানিয়ে <MailTo subject="I forgot my Groupify password" /> ঠিকানায় লিখুন। অ্যাকাউন্টটি আপনার কি না যাচাই করতে আমরা কয়েকটি প্রশ্ন করি, তারপর একটি অস্থায়ী পাসওয়ার্ড পাঠাই।</li>
+      <li><strong>পাসওয়ার্ড বদলাতে চান।</strong> অ্যাপে Profile, তারপর Settings, তারপর <strong>Change password</strong> খুলুন। লম্বা একটি পাসওয়ার্ড দিন যা আর কোথাও ব্যবহার করেন না, কারণ অ্যাকাউন্ট শুধু এটিই রক্ষা করে।</li>
+      <li><strong>অ্যাকাউন্ট বন্ধ করেছেন।</strong> {days} দিনের মধ্যে লগ ইন স্ক্রিনের Recover a deactivated account থেকে ফিরিয়ে আনতে পারেন।</li>
+    </ul>
+  </section>
+
+  <section id="invite">
+    <h2>আমন্ত্রণ কোড দিয়ে যোগ দেওয়া</h2>
+    <ol>
+      <li>কমিউনিটির লিডার বা কো-লিডারের কাছে কোড চান।</li>
+      <li><strong>Groups</strong> খুলুন, তারপর <strong>Join with a code</strong> চাপুন।</li>
+      <li>কোডটি লিখুন। আপনি Member হিসেবে যোগ দেবেন।</li>
+    </ol>
+    <p>একটি কোড সাত দিন চলে, লিডার চাইলে আগেই বন্ধ করতে পারেন। কোড কাজ না করলে নতুন একটি চেয়ে নিন। বেশি বার ভুল কোড দিলে ১৫ মিনিট অপেক্ষা করুন।</p>
+  </section>
+
+  <section id="report">
+    <h2>রাইডারকে রিপোর্ট বা ব্লক করা</h2>
+    <ol>
+      <li>চ্যাটের কোনো বার্তায়, অথবা কমিউনিটি বা রাইডে রাইডারের পাশের মেনুতে চাপ দিন।</li>
+      <li><strong>Report message</strong>, <strong>Report rider</strong> বা <strong>Block rider</strong> চাপুন।</li>
+      <li>রিপোর্টের জন্য একটি কারণ বেছে নিন। চাইলে কী হয়েছে লিখুন। তারপর <strong>Send report</strong> চাপুন।</li>
+    </ol>
+    <p>আমরা প্রতিটি রিপোর্ট পড়ি। কে রিপোর্ট করেছেন তা অন্য রাইডার বা লিডারদের জানানো হয় না। কাউকে ব্লক করলে তাঁর চ্যাট বার্তা আর দেখবেন না। তবে রাইডের ম্যাপে একে অন্যকে দেখবেন, আর তাঁর SOS ও ঘোষণা আসবে, কারণ এগুলো নিরাপত্তার জন্য জরুরি। কারও সঙ্গে একেবারেই রাইড করতে না চাইলে রাইড বা কমিউনিটি ছেড়ে দিন। ব্লক তুলতে Settings থেকে <strong>Blocked riders</strong> খুলুন।</p>
+  </section>
+
+  <section id="permission">
+    <h2>লোকেশনের অনুমতি</h2>
+    <p>প্রথমবার শেয়ার শুরু করলে ফোন অনুমতি চায়। <strong lang="en">While using the app</strong> এবং <strong lang="en">Precise</strong> বেছে নিন। “Allow all the time” লাগে না।</p>
+    <p>রাইডে “Others can't see you” লেখা দেখলে <strong>Fix</strong> চাপুন। অথবা ফোনের সেটিংস থেকে Apps, Groupify, Permissions, Location খুলুন। ফোনের লোকেশন চালু আছে কি না তাও দেখুন। অনুমতি না দিলেও আপনি রাইডে থাকতে পারেন এবং অন্যদের দেখতে পারেন।</p>
+  </section>
+
+  <section id="screen-off">
+    <h2>স্ক্রিন বন্ধ হলে শেয়ার থেমে যায়</h2>
+    <p>Android-এ স্ক্রিন বন্ধ থাকলেও শেয়ার চলার কথা, আর একটি নোটিফিকেশন তা দেখায়। কিছু ফোন ব্যাটারি বাঁচাতে অ্যাপ বন্ধ করে দেয়, বিশেষ করে Xiaomi, Redmi, Vivo, Oppo, Realme ও এ রকম ফোন। রাইডের আগে এগুলো করুন:</p>
+    <ol>
+      <li>ফোনের সেটিংস থেকে <strong>Apps</strong>, <strong>Groupify</strong>, <strong>Battery</strong> খুলুন।</li>
+      <li>যে অপশনে Groupify-এর ওপর কোনো বাধা থাকে না, সেটি বেছে নিন। নাম হতে পারে No restrictions, Unrestricted বা Allow background activity।</li>
+      <li>ফোনে <strong>Autostart</strong> বা <strong>Auto launch</strong> থাকলে Groupify-এর জন্য চালু করুন।</li>
+      <li>রাইডের সময় ফোনের ব্যাটারি সেভার বন্ধ রাখুন।</li>
+      <li>রাইডের সময় সাম্প্রতিক অ্যাপের তালিকা থেকে Groupify সরিয়ে দেবেন না।</li>
+    </ol>
+    <p>ফোন ও Android সংস্করণ অনুযায়ী নাম আলাদা হতে পারে। শেয়ার থেমে গেলে Groupify আবার খুলুন। রাইড লাইভ থাকলে এবং আপনি Stop না চাপলে শেয়ার আবার চলবে।</p>
+  </section>
+
+  <section id="notifications">
+    <h2>নোটিফিকেশন</h2>
+    {site.notifications
+      ? <p>SOS, রাইড শুরু, মিটিং পয়েন্ট আর নতুন বার্তার কথা Groupify জানাতে পারে। না এলে ফোনের সেটিংস থেকে Apps, Groupify, Notifications খুলে অনুমতি দিন। Google Play services নেই এমন ফোনে এগুলো আসে না। নোটিফিকেশন দেরিতে আসতে পারে বা না-ও আসতে পারে, তাই রাইডের আগে ও সময়ে অ্যাপটিও খুলুন।</p>
+      : <p>Groupify একটি নোটিফিকেশন দেখায়: আপনার লোকেশন শেয়ার হচ্ছে। বার্তা, রাইড বা SOS-এর নোটিফিকেশন পাঠায় না। সেগুলো দেখতে অ্যাপ খুলুন।</p>}
+    <p>নোটিফিকেশনের অনুমতি না দিলেও লোকেশন শেয়ার কাজ করে। তখন Android এটি শুধু চালু অ্যাপের তালিকায় দেখায়।</p>
+  </section>
+
+  <section id="maps">
+    <h2>ফোনে রাখা ম্যাপ</h2>
+    <p>রুট আছে এমন রাইডের ম্যাপ ফোনে রেখে নেটওয়ার্ক ছাড়াই ব্যবহার করতে পারেন।</p>
+    <ol>
+      <li>রাইডটি খুলে <strong>Download map</strong> চাপুন।</li>
+      <li>লম্বা রুট কয়েক ভাগে আসে। প্রতিটি ভাগ নিজে শুরু করুন।</li>
+      <li>“Ready offline” লেখা আসা পর্যন্ত অপেক্ষা করুন।</li>
+    </ol>
+    <p>সম্ভব হলে Wi-Fi ব্যবহার করুন। রাইড শেষ হলে, ৩০ দিন পর, বা আপনি মুছলে ম্যাপটি চলে যায়। লাইভ অবস্থান, চ্যাট, SOS আর জায়গা খোঁজার জন্য সংযোগ লাগে।</p>
+  </section>
+
+  <section id="delete">
+    <h2>অ্যাকাউন্ট মোছা</h2>
+    <p>অ্যাপে Profile, তারপর Settings, তারপর Delete account খুলুন। অ্যাপ না থাকলে আমাদের ইমেইল করুন। <a href="/bn/delete-account/">Groupify অ্যাকাউন্ট মুছুন</a> পাতায় সব ধাপ আর কী মোছা হয় তা আছে।</p>
+  </section>
+
+  <section id="contact">
+    <h2>যোগাযোগ</h2>
+    <p><MailTo subject="Help with Groupify" /> ঠিকানায় লিখুন। ফোনের মডেল, Android সংস্করণ আর কী হয়েছে জানান। পাসওয়ার্ড কখনো পাঠাবেন না।</p>
+  </section>
+</Doc>

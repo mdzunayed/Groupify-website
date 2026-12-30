@@ -1,0 +1,90 @@
+---
+import Fact from '../components/Fact.astro';
+import MailTo from '../components/MailTo.astro';
+import { site } from '../config/site';
+import Doc from '../layouts/Doc.astro';
+const contents = [['sign-in', 'Signing in'], ['invite', 'Joining with an invite code'], ['report', 'Reporting or blocking a rider'], ['permission', 'Location permission'], ['screen-off', 'Sharing stops with the screen off'], ['notifications', 'Notifications'], ['maps', 'Saved maps'], ['delete', 'Deleting your account'], ['contact', 'Contact']] as const;
+const code = { sms: 'a code sent to your phone by SMS', email: 'a code sent to your email', none: '', '[LOGIN METHOD]': '[LOGIN METHOD]' }[site.loginMethod];
+---
+<Doc title="Help" path="/help/" hasBangla contents={contents}
+  description="Help with signing in, invite codes, location permission, battery saving, notifications, saved maps and deleting your Groupify account.">
+  <section id="sign-in">
+    <h2>Signing in</h2>
+    <p>Enter your username and password{code && <>, then confirm with <Fact value={code} /></>}. Usernames have 3 to 32 letters, numbers or underscores. Passwords have at least 6 characters.</p>
+    <ul>
+      <li><strong>“Username or password is incorrect.”</strong> Check for spaces and capital letters in the password. Capital letters in the username make no difference.</li>
+      <li><strong>“Too many attempts.”</strong> Wait up to 15 minutes, then try again.</li>
+      <li><strong>You forgot your password.</strong> Groupify has no phone number or email address for you, so it cannot send you a new one. Write to <MailTo subject="I forgot my Groupify password" /> with your username. We ask a few questions to check that the account is yours, then send you a temporary password.</li>
+      <li><strong>You want a new password.</strong> In the app, open Profile, then Settings, then <strong>Change password</strong>. Choose a long one that you use nowhere else, because it is all that protects your account.</li>
+      <li><strong>You closed your account.</strong> Within {site.keep.recoveryDays} days you can bring it back with Recover a deactivated account on the log in screen.</li>
+    </ul>
+  </section>
+
+  <section id="invite">
+    <h2>Joining with an invite code</h2>
+    <ol>
+      <li>Ask a Leader or Co-leader of the community for a code.</li>
+      <li>Open <strong>Groups</strong>, then <strong>Join with a code</strong>.</li>
+      <li>Enter the code. You join as a Member.</li>
+    </ol>
+    <p>A code works for seven days, and a leader can turn it off sooner. If yours does not work, ask for a new one. After too many wrong codes, wait 15 minutes.</p>
+  </section>
+
+  <section id="report">
+    <h2>Reporting or blocking a rider</h2>
+    <ol>
+      <li>Tap a chat message, or the menu beside a rider in a community or on a ride.</li>
+      <li>Tap <strong>Report message</strong>, <strong>Report rider</strong> or <strong>Block rider</strong>.</li>
+      <li>For a report, choose a reason. You can add what happened. Then tap <strong>Send report</strong>.</li>
+    </ol>
+    <p>We read every report. The other rider and your leaders are not told who sent it. When you block somebody, you no longer see their chat messages. You still see each other on the ride map, and their SOS and announcements still arrive, because these matter for safety. To not ride with somebody at all, leave the ride or the community. To unblock, open Settings, then <strong>Blocked riders</strong>.</p>
+  </section>
+
+  <section id="permission">
+    <h2>Location permission</h2>
+    <p>Your phone asks the first time you start sharing. Choose <strong>While using the app</strong> and <strong>Precise</strong>. Groupify does not need “Allow all the time”.</p>
+    <p>If the ride says “Others can't see you”, tap <strong>Fix</strong>. Or open your phone's settings, then Apps, Groupify, Permissions, Location. Also check that location is switched on for the phone itself. If you say no, you can still be on the ride and see the others.</p>
+  </section>
+
+  <section id="screen-off">
+    <h2>Sharing stops with the screen off</h2>
+    <p>On Android, sharing should go on with the screen off, and a notification shows that it is running. Some phones close apps to save battery, especially Xiaomi, Redmi, Vivo, Oppo, Realme and similar phones. Try this before a ride:</p>
+    <ol>
+      <li>Open your phone's settings, then <strong>Apps</strong>, <strong>Groupify</strong>, <strong>Battery</strong>.</li>
+      <li>Choose the option that does not limit Groupify. It can be called No restrictions, Unrestricted or Allow background activity.</li>
+      <li>If your phone has a setting called <strong>Autostart</strong> or <strong>Auto launch</strong>, switch it on for Groupify.</li>
+      <li>Turn off the phone's battery saver during the ride.</li>
+      <li>Do not swipe Groupify away from the list of recent apps while you ride.</li>
+    </ol>
+    <p>The names differ between phones and Android versions. If sharing did stop, open Groupify again. It goes on if the ride is still live and you did not tap Stop.</p>
+  </section>
+
+  <section id="notifications">
+    <h2>Notifications</h2>
+    {site.notifications
+      ? <p>Groupify can tell you about an SOS, a ride that starts, the meeting point and new ride messages. If nothing comes, open your phone's settings, then Apps, Groupify, Notifications, and allow them. Phones without Google Play services do not get them. A notification can be late or missing, so also open the app before and during a ride.</p>
+      : <p>Groupify shows one notification: the one that says your location is being shared. It does not send notifications about messages, rides or SOS. Open the app to see them.</p>}
+    <p>If you do not allow notifications, location sharing still works. Android then shows it only in its list of active apps.</p>
+  </section>
+
+  <section id="maps">
+    <h2>Saved maps</h2>
+    <p>You can save the map of a ride that has a route, and use it without signal.</p>
+    <ol>
+      <li>Open the ride and tap <strong>Download map</strong>.</li>
+      <li>A long route comes in parts. Start each part yourself.</li>
+      <li>Wait for “Ready offline”.</li>
+    </ol>
+    <p>Use Wi-Fi if you can. The map is removed when the ride ends, after 30 days, or when you remove it. Live positions, chat, SOS and place search still need a connection.</p>
+  </section>
+
+  <section id="delete">
+    <h2>Deleting your account</h2>
+    <p>In the app, open Profile, then Settings, then Delete account. Without the app, email us. <a href="/delete-account/">Delete your Groupify account</a> has every step, and says what is deleted.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Write to <MailTo subject="Help with Groupify" />. Tell us your phone model, your Android version and what happened. Never send your password.</p>
+  </section>
+</Doc>

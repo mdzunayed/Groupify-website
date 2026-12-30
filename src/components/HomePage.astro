@@ -1,0 +1,253 @@
+---
+import nightRoad from '../assets/art/hero-night.svg?url';
+import sunriseRoad from '../assets/art/hero-sunrise.svg?url';
+import s01 from '../assets/screens/01-home.png';
+import s02 from '../assets/screens/02-create-ride.png';
+import s03 from '../assets/screens/03-route-planner.png';
+import s04 from '../assets/screens/04-gathering.png';
+import s05 from '../assets/screens/05-on-the-way-night.png';
+import s06 from '../assets/screens/06-live-ride-day.png';
+import s07 from '../assets/screens/07-live-ride-night.png';
+import s08 from '../assets/screens/08-ride-details.png';
+import s09 from '../assets/screens/09-home-dark.png';
+import { downloadHref, site } from '../config/site';
+import type { Lang } from '../content/chrome';
+import { chrome } from '../content/chrome';
+import { home } from '../content/home';
+import Base from '../layouts/Base.astro';
+import Phone from './Phone.astro';
+import StoreButton from './StoreButton.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = home[lang], c = chrome[lang];
+const steps = [
+  { ...t.how.steps[0], screen: s02, alt: t.alt.create },
+  { ...t.how.steps[1], screen: s04, alt: t.alt.gathering },
+  { ...t.how.steps[2], screen: s06, alt: t.alt.liveDay },
+];
+const digit = (n: number) => n.toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB');
+// The road between the stops: it leaves and enters every row in the middle, so the rows join up.
+const bend = (a: number, b: number) => `M60 0 V90 C60 150 ${a} 140 ${a} 195 S60 245 60 300 S${b} 365 ${b} 430 S60 520 60 600`;
+const bends = [bend(20, 100), bend(100, 20), bend(20, 100)];
+const small = [t.features.chat, t.features.maps, ...(site.voice ? [t.features.talk] : [])];
+---
+<Base title={t.title} description={t.description} path="/" lang={lang} hasBangla>
+  <section class="hero on-dark">
+    <img class="road" src={nightRoad} alt="" width="780" height="960" />
+    <div class="wrap">
+      <div class="say">
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.text}</p>
+        <p class="actions">
+          <a class="button" href={downloadHref(lang)}>{c.download}</a>
+          <a class="button quiet" href="#how">{t.hero.how}</a>
+        </p>
+      </div>
+      <figure>
+        <Phone screen={s06} alt={t.alt.liveDay} width={280} eager />
+        <figcaption>{t.hero.practice}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>{t.how.title}</h2>
+      <ol>
+        {steps.map((step, i) => (
+          <li>
+            <svg class="line" viewBox="0 0 120 600" preserveAspectRatio="none" aria-hidden="true">
+              <path class="casing" d={bends[i]} /><path d={bends[i]} />
+            </svg>
+            <span class="stop" aria-hidden="true">{digit(i + 1)}</span>
+            <div class="words"><h3>{step.title}</h3><p>{step.text}</p></div>
+            <Phone screen={step.screen} alt={step.alt} width={260} />
+          </li>
+        ))}
+      </ol>
+      <p class="arrived">
+        <svg viewBox="0 0 48 60" width="48" height="60" aria-hidden="true"><path class="pin" d="M24 0C10.700 0 0 10.500 0 23.500 0 40 24 60 24 60s24-20 24-36.500C48 10.500 37.300 0 24 0Z" /><path class="flag" d="M17 36V13h8.500l1 3H34v12h-7.500l-1-3H19.500v11Z" /></svg>
+        {t.how.end}
+      </p>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="wrap">
+      <h2>{t.features.title}</h2>
+      <article class="live on-dark">
+        <div class="words"><h3>{t.features.live.title}</h3><p>{t.features.live.text}</p></div>
+        <Phone screen={s07} alt={t.alt.liveNight} width={280} />
+      </article>
+      <div class="pair">
+        <article class="meet">
+          <div class="words"><h3>{t.features.meet.title}</h3><p>{t.features.meet.text}</p></div>
+          <Phone screen={s05} alt={t.alt.onTheWay} width={260} />
+        </article>
+        <article class="route">
+          <div class="words"><h3>{t.features.route.title}</h3><p>{t.features.route.text}</p></div>
+          <div class="two">
+            <Phone screen={s03} alt={t.alt.route} width={260} />
+            <Phone screen={s08} alt={t.alt.details} width={240} />
+          </div>
+        </article>
+      </div>
+      <div class="small">
+        {small.map((item) => <article><h3>{item.title}</h3><p>{item.text}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="safety" id="safety">
+    <div class="wrap">
+      <span class="sos" aria-hidden="true">SOS</span>
+      <div>
+        <h2>{t.safety.title}</h2>
+        <p>{t.safety.text}{!site.notifications && ` ${t.safety.open}`}</p>
+        <p class="warning">{t.safety.warning}</p>
+        <p><a href={lang === 'bn' ? '/bn/safety/' : '/safety/'}>{t.safety.link}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="location" id="location">
+    <div class="wrap">
+      <h2>{t.location.title}</h2>
+      <div>
+        <p class="statement">{t.location.statement}</p>
+        <p class="muted">{t.location.more}</p>
+        <p><a href="/privacy/#location">{t.location.link}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="questions" id="questions">
+    <div class="wrap">
+      <h2>{t.questions.title}</h2>
+      <div>
+        {t.questions.items.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="get on-dark" id="download">
+    <img class="road" src={sunriseRoad} alt="" width="780" height="960" loading="lazy" />
+    <div class="wrap">
+      <div class="say">
+        <h2>{t.download.title}</h2>
+        <p class="lead">{t.download.text}</p>
+        <StoreButton lang={lang} />
+      </div>
+      <Phone screen={s01} alt={t.alt.home} width={260} class="by-day" />
+      <Phone screen={s09} alt={t.alt.homeDark} width={260} class="by-night" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  section { position: relative; }
+
+  /* Hero and download: the road, faded to dark where words stand on it. */
+  .hero, .get { overflow: hidden; background: var(--ink); isolation: isolate; }
+  .road { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .hero::before, .get::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(11 14 20 / 0.78), rgb(11 14 20 / 0.62) 45%, rgb(11 14 20 / 0.25)); }
+  .hero .wrap, .get .wrap { display: grid; justify-items: center; gap: 3rem; padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(3rem, 7vw, 5rem); }
+  .say { width: 100%; max-width: 36rem; justify-self: start; }
+  .lead { margin-top: 1.25rem; max-width: 30rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.5; }
+  .say:lang(bn) .lead { line-height: 1.7; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .actions .quiet { background: rgb(11 14 20 / 0.55); border-color: rgb(255 255 255 / 0.65); }
+  figure { margin: 0; display: grid; justify-items: center; gap: 1.25rem; }
+  figcaption { padding: 0.375rem 0.875rem; border-radius: 8px; background: rgb(11 14 20 / 0.8); font-size: 1rem; text-align: center; }
+  .get .say :global(.button) { margin-top: 2rem; }
+  .get :global(.waiting) { background: rgb(11 14 20 / 0.6); }
+  .get :global(.by-night) { display: none; }
+  @media (prefers-color-scheme: dark) { .get :global(.by-night) { display: block; } .get :global(.by-day) { display: none; } }
+  @media (min-width: 56rem) {
+    .hero .wrap, .get .wrap { grid-template-columns: 1fr auto; align-items: center; }
+    .road { left: auto; right: 0; width: 68%; }
+    .hero::before, .get::before { background: linear-gradient(90deg, var(--ink) 32%, rgb(11 14 20 / 0.72) 48%, rgb(11 14 20 / 0) 72%); }
+    figure, .get :global(.phone) { margin-right: clamp(0rem, 5vw, 5rem); }
+  }
+
+  /* How it works: three stops on one route. */
+  .how { padding-top: var(--gap); }
+  .how ol { list-style: none; margin: 0; padding: 0; }
+  .how li { position: relative; display: grid; gap: 2rem; padding: 3.5rem 0 1rem 4.5rem; }
+  .line { position: absolute; left: 0; top: 0; width: 3rem; height: 100%; overflow: visible; }
+  .line path { fill: none; stroke: var(--brand); stroke-width: 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .line .casing { stroke: var(--soft); stroke-width: 18; stroke-linecap: butt; }
+  .stop { position: absolute; left: 0; top: 3.25rem; display: grid; place-items: center; width: 3rem; height: 3rem; border: 4px solid var(--brand); border-radius: 50%; background: var(--page); font: 700 1.625rem/1 var(--display); }
+  .how .words p, .features .words p { margin-top: 0.75rem; max-width: 27rem; }
+  .arrived { display: flex; align-items: center; gap: 1.5rem; font: 700 clamp(1.75rem, 1.5rem + 1.1vw, 2.375rem)/1.1 var(--display); }
+  .arrived svg { flex: none; }
+  .arrived:lang(bn) { line-height: 1.4; }
+  .pin { fill: var(--text); } .flag { fill: var(--page); }
+  @media (min-width: 56rem) {
+    .how li { grid-template-columns: 1fr 12rem 1fr; align-items: center; gap: 0 2rem; padding: 2.5rem 0; }
+    .line { left: calc(50% - 6rem); width: 12rem; }
+    .stop { left: calc(50% - 1.75rem); top: calc(50% - 1.75rem); width: 3.5rem; height: 3.5rem; font-size: 2rem; }
+    .how li .words { grid-area: 1 / 1; justify-self: end; }
+    .how li :global(.phone) { grid-area: 1 / 3; }
+    .how li:nth-child(2) .words { grid-area: 1 / 3; justify-self: start; }
+    .how li:nth-child(2) :global(.phone) { grid-area: 1 / 1; justify-self: end; }
+    .how .words { max-width: 24rem; }
+    .arrived { flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+  /* The one thing that moves by itself: the route is drawn as the page scrolls. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .line { animation: ride linear both; animation-timeline: view(); animation-range: entry 35% cover 62%; }
+      @keyframes ride { from { clip-path: inset(0 -20px 100%); } to { clip-path: inset(0 -20px 0); } }
+    }
+  }
+
+  /* Features: one wide night panel, two uneven ones, then plain words where there is no picture to show. */
+  .features { padding-top: var(--gap); }
+  .features article { min-width: 0; }
+  .live, .meet, .route { margin-top: 1.25rem; border-radius: var(--r-panel); overflow: hidden; display: grid; gap: 2.5rem; padding: clamp(1.75rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem); justify-items: center; }
+  .live { margin-top: 2.5rem; background: var(--night-card); }
+  .live p { color: var(--night-muted); }
+  .meet { background: var(--soft); }
+  .route { background: var(--panel); }
+  .words { width: 100%; }
+  .two { display: flex; justify-content: center; max-width: 100%; }
+  .two :global(.phone:last-child) { display: none; }
+  .small { display: grid; gap: 2.5rem; margin-top: 4rem; }
+  .small p { margin-top: 0.5rem; max-width: 30rem; }
+  @media (min-width: 40rem) { .small { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 3rem; } }
+  @media (min-width: 56rem) {
+    .live { grid-template-columns: 1fr auto; align-items: center; padding-block: 3.5rem; }
+    .live h3 { font-size: 3rem; max-width: 11em; }
+    .live :global(.phone) { margin-right: 4rem; }
+  }
+  @media (min-width: 68rem) {
+    .pair { display: grid; grid-template-columns: 5fr 7fr; gap: 1.25rem; }
+    .meet, .route { grid-template-rows: auto 1fr; padding: 3rem; }
+    .two :global(.phone) { align-self: start; }
+    .two :global(.phone:last-child) { display: block; margin: 5rem 0 0 1.5rem; }
+  }
+
+  .safety { padding-top: var(--gap); }
+  .safety .wrap { display: grid; gap: 1.75rem; }
+  .safety .wrap > div, .location .wrap > div { display: grid; gap: 1.25rem; max-width: 42rem; }
+  .sos { display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; background: var(--sos); box-shadow: 0 0 0 10px rgb(217 18 31 / 0.18); margin: 10px; color: #fff; font: 700 2.25rem/1 var(--display); }
+  .warning { font-weight: 700; }
+  .location { margin-top: var(--gap); padding-block: clamp(3.5rem, 8vw, 7rem); background: var(--panel); }
+  .location .wrap { display: grid; gap: 2rem; }
+  .statement { font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem); line-height: 1.55; }
+  .statement:lang(bn) { line-height: 1.8; }
+  .questions { padding-block: var(--gap); }
+  .questions .wrap { display: grid; gap: 2rem; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { padding: 1.25rem 2.5rem 1.25rem 0; position: relative; font-weight: 700; font-size: 1.125rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; position: absolute; right: 0.5rem; top: calc(50% - 0.45rem); width: 0.6rem; height: 0.6rem; border: solid var(--link); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  details[open] summary::after { transform: translateY(0.3rem) rotate(225deg); }
+  details p { padding-bottom: 1.5rem; max-width: 40rem; }
+  @media (min-width: 56rem) {
+    .safety .wrap, .location .wrap, .questions .wrap { grid-template-columns: 5fr 7fr; gap: 3rem; }
+    .sos { width: 11rem; height: 11rem; font-size: 4.25rem; box-shadow: 0 0 0 18px rgb(217 18 31 / 0.18); margin: 18px; justify-self: center; align-self: center; }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import MailTo from '../components/MailTo.astro';
+import { site } from '../config/site';
+import Doc from '../layouts/Doc.astro';
+const contents = [['sos', 'How SOS works'], ['limits', 'What SOS cannot do'], ['location', 'Who sees your location'], ['riding', 'Riding in a group'], ['trouble', 'Problems with a person']] as const;
+---
+<Doc title="Safety" path="/safety/" hasBangla contents={contents}
+  description="How SOS works in Groupify, what it cannot do, who sees your location, and advice for riding in a group.">
+  <Fragment slot="intro"><p class="important">Groupify is not an emergency service. SOS alerts riders on your ride through the app and may not arrive without signal. In an emergency in Bangladesh, call {site.emergencyNumber}.</p></Fragment>
+
+  <section id="sos">
+    <h2>How SOS works</h2>
+    <p>SOS works on a live ride that you have joined.</p>
+    <ol>
+      <li>Tap the red <strong>SOS</strong> button on the live map.</li>
+      <li>Read what will be sent, then tap <strong>Send SOS</strong>.</li>
+      <li>The other riders on the ride see your SOS{site.notifications ? ' in the app, and get a notification if their phone allows it' : ' when Groupify is open on their phone'}. If you share your location, they see your last shared place.</li>
+      <li>Your screen shows on how many riders' phones the SOS appeared.</li>
+      <li>It stays active until a Leader or Co-leader marks it as resolved.</li>
+    </ol>
+  </section>
+
+  <section id="limits">
+    <h2>What SOS cannot do</h2>
+    <ul>
+      <li>It does not call the police, an ambulance or the fire service.</li>
+      <li>It does not reach people who are not on your ride.</li>
+      <li>Without signal it is not sent. Groupify keeps it on your phone and tries again while the app is open.</li>
+      {!site.notifications && <li>A rider who has Groupify closed does not see it until they open the app.</li>}
+      <li>“Shown on 3 riders' phones” does not mean that three people have read it, or that they are coming.</li>
+      <li>It has no location if you were not sharing one. Your last place can also be old.</li>
+    </ul>
+    <p>If you can, also phone somebody in your group.</p>
+  </section>
+
+  <section id="location">
+    <h2>Who sees your location</h2>
+    <ul>
+      <li><strong>During a ride:</strong> the riders on that ride.</li>
+      <li><strong>On the way to the meeting point:</strong> the riders who are going, and the ride's Leaders and Co-leaders.</li>
+      <li><strong>Never:</strong> the public, or other members of your community who are not part of the ride.</li>
+    </ul>
+    <p>Sharing goes on in the background and with the screen off, until you tap Stop, leave the ride or sign out, or until the ride ends. When you tap On my way, your phone sends no position within 300 metres of that place, so your group does not see where you live.</p>
+    <p><a href="/privacy/#location">Read how Groupify uses location</a></p>
+  </section>
+
+  <section id="riding">
+    <h2>Riding in a group</h2>
+    <ul>
+      <li>Do not use your phone while you ride. Stop in a safe place first.</li>
+      <li>Wear a helmet, and so should your passenger.</li>
+      <li>Agree on the stops before you leave, and on what to do if somebody falls behind.</li>
+      <li>Ride at a pace that suits the slowest rider. Nobody should have to race to keep up.</li>
+      <li>Keep a safe distance, and leave room for other traffic.</li>
+      <li>Save each other's phone numbers. An app can fail, and so can the network.</li>
+      <li>Charge your phone. Live location uses battery.</li>
+      <li>Save the map of your route if you ride where the signal is weak.</li>
+    </ul>
+  </section>
+
+  <section id="trouble">
+    <h2>Problems with a person</h2>
+    <p>If somebody threatens, harasses or follows you, tap Stop to end your location sharing and leave the ride. You can <a href="/help/#report">report or block the rider</a> in the app, or write to <MailTo subject="Groupify report" />. Blocking does not hide you from each other on the ride map, so leave the ride too. If you are in danger, call {site.emergencyNumber}.</p>
+  </section>
+</Doc>

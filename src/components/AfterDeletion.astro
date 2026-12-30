@@ -1,0 +1,31 @@
+---
+/** What happens to an account's data. The privacy policy and the delete page both show this, so they cannot differ. */
+import { site } from '../config/site';
+const { keep } = site;
+---
+<h3>Erased</h3>
+<ul>
+  <li>Your name, username, password and sign-in sessions</li>
+  <li>Your rider profile, with your vehicle description and picture</li>
+  <li>Your saved ride positions</li>
+  <li>Your saved routes and invite codes</li>
+  <li>Your memberships in communities</li>
+  <li>The text of your chat messages, and your delivered and read marks</li>
+  <li>The riders you blocked, and the terms you accepted</li>
+  {site.notifications && <li>The notification tokens of your phones</li>}
+</ul>
+<h3>Kept without your name</h3>
+<ul>
+  <li>Rides you shared with others, with their route and the distance ridden, until {keep.ridesMonths} months after the ride</li>
+  <li>“Message removed” in place of each of your chat messages, until {keep.chatDays} days after the ride</li>
+  <li>That an SOS was sent and resolved, without a location, until {keep.sosMonths} months after it was resolved</li>
+  <li>That a report was made by you or about you, without the words you wrote, until {keep.reportsMonths} months after we closed it</li>
+  <li>Rides you planned that never began, until {keep.plansMonths} months after they should have started</li>
+  <li>Communities you started. If you lead a community, its longest-serving Co-leader becomes Leader, or else its longest-serving Member. If nobody is left, the community is closed.</li>
+</ul>
+<h3>What can take longer</h3>
+<ul>
+  <li>Backups and ordinary logs go within {keep.logsDays} days after they were made.</li>
+  <li>If an SOS you sent is still open, we close it with a person's review before your data is erased.</li>
+  <li>If a law or a legal case requires us to keep a specific record, we keep that record until the duty ends.</li>
+</ul>

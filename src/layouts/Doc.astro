@@ -1,0 +1,62 @@
+---
+/** A page to read: a title, a contents list and sections. Used for the legal pages, Safety, Help and Delete account. */
+import { longDate, site } from '../config/site';
+import type { Lang } from '../content/chrome';
+import Base from './Base.astro';
+
+interface Props {
+  title: string; heading?: string; description: string; path: string; lang?: Lang; hasBangla?: boolean;
+  updated?: string;
+  contents: readonly (readonly [id: string, label: string])[];
+  /** The page describes deletion and storage times that no public server follows yet. */
+  dataRules?: boolean;
+}
+const { title, heading = title, description, path, lang = 'en', hasBangla, updated, contents, dataRules = false } = Astro.props;
+const words = {
+  en: { contents: 'On this page', updated: 'Last updated:', draft: 'This page is not final. The deletion and storage rules below apply once the app is released.' },
+  bn: { contents: 'এই পাতায়', updated: 'সর্বশেষ হালনাগাদ:', draft: 'এই পাতা চূড়ান্ত নয়। নিচের মুছে ফেলা ও সংরক্ষণের নিয়ম অ্যাপ প্রকাশের পর চালু হবে।' },
+}[lang];
+---
+<Base title={title.includes('Groupify') ? title : `${title} | Groupify`} description={description} path={path} lang={lang} hasBangla={hasBangla}>
+  <div class="wrap">
+    <header>
+      <h1>{heading}</h1>
+      <div class="intro"><slot name="intro" /></div>
+      {updated && <p class="muted">{words.updated} <time datetime={updated}>{longDate(updated, lang)}</time></p>}
+      {dataRules && !site.dataRulesWork && <p class="note"><strong>[DRAFT]</strong> {words.draft}</p>}
+    </header>
+    <nav aria-label={words.contents}>
+      <h2>{words.contents}</h2>
+      <ul>{contents.map(([id, label]) => <li><a href={`#${id}`} lang={id === 'bangla' ? 'bn' : undefined}>{label}</a></li>)}</ul>
+    </nav>
+    <div class="body"><slot /></div>
+  </div>
+</Base>
+
+<style>
+  .wrap { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 6vw, 5rem) var(--gap); }
+  header { display: grid; gap: 1.25rem; max-width: 48rem; }
+  h1 { font-size: clamp(2.75rem, 2rem + 3.6vw, 5rem); }
+  .intro { display: grid; gap: 1rem; font-size: 1.1875rem; }
+  .note { padding: 1rem 1.25rem; border-radius: var(--r-card); background: var(--notice-soft); color: var(--notice); }
+  nav { align-self: start; padding: 1.25rem 1.5rem; border-radius: var(--r-card); background: var(--panel); }
+  nav h2 { font: 700 1rem/1.4 var(--sans); }
+  nav ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+  nav a { display: block; padding-block: 0.375rem; color: var(--text); text-decoration: none; }
+  nav a:hover { color: var(--link); text-decoration: underline; }
+
+  .body { min-width: 0; max-width: 46rem; }
+  .body :global(section + section) { margin-top: 3.5rem; }
+  .body :global(section) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+  .body :global(h2) { font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.625rem); }
+  .body :global(h3) { margin-top: 1rem; font: 700 1.125rem/1.45 var(--sans); }
+  .body :global(ul), .body :global(ol) { display: grid; gap: 0.625rem; margin: 0; padding-left: 1.375rem; }
+  .body :global(li::marker) { color: var(--link); font-weight: 700; }
+  .body :global(.important), .intro :global(.important) { padding: 1.25rem 1.5rem; border-left: 6px solid var(--brand); border-radius: 0 var(--r-card) var(--r-card) 0; background: var(--soft); font-weight: 700; }
+  @media (min-width: 62rem) {
+    .wrap { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 5rem; }
+    header { grid-column: 2; }
+    nav { grid-area: 2 / 1; position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow: auto; }
+    .body { grid-column: 2; }
+  }
+</style>

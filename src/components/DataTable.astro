@@ -1,0 +1,40 @@
+---
+/**
+ * A table that becomes a list of blocks on a narrow screen. The roles keep it a table for screen readers there.
+ * Cells are our own text and may hold links; a [PLACEHOLDER] in them is marked.
+ */
+interface Props { caption: string; head: readonly string[]; rows: readonly (readonly string[])[] }
+const { caption, head, rows } = Astro.props;
+const marked = (cell: string) => cell.replace(/\[[A-Z][A-Z ]+\]/g, '<span class="unknown">$&</span>');
+---
+<table role="table">
+  <caption>{caption}</caption>
+  <thead role="rowgroup"><tr role="row">{head.map((h) => <th role="columnheader" scope="col">{h}</th>)}</tr></thead>
+  <tbody role="rowgroup">
+    {rows.map((row) => (
+      <tr role="row">
+        {row.map((cell, i) => i === 0
+          ? <th role="rowheader" scope="row" set:html={marked(cell)} />
+          : <td role="cell"><span class="label" aria-hidden="true">{head[i]}</span><span set:html={marked(cell)} /></td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  th { text-align: left; font-weight: 700; }
+  th, td { overflow-wrap: anywhere; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { display: grid; gap: 0.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  td, tbody th { display: block; padding: 0; }
+  .label { display: block; color: var(--muted); }
+  @media (min-width: 44rem) {
+    thead { position: static; display: table-header-group; clip-path: none; }
+    tr { display: table-row; }
+    td, th, tbody th { display: table-cell; padding: 0.875rem 1.25rem 0.875rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody th { width: 34%; }
+    .label { display: none; }
+  }
+</style>

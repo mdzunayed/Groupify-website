@@ -1,0 +1,121 @@
+/* Groupify design tokens, version 2: the same names and values as mobile/lib/theme.dart. */
+
+@font-face { font-family: 'Montserrat'; font-weight: 500; font-display: swap; src: url('/fonts/montserrat-500.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 700; font-display: swap; src: url('/fonts/montserrat-700.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url('/fonts/barlow-condensed-700.woff2') format('woff2'); }
+/* Bangla letters only, so pages without them load none of this. */
+@font-face { font-family: 'Noto Bangla'; font-weight: 500; font-display: swap; src: url('/fonts/noto-bengali-500.woff2') format('woff2'); unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D; }
+@font-face { font-family: 'Noto Bangla'; font-weight: 700; font-display: swap; src: url('/fonts/noto-bengali-700.woff2') format('woff2'); unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D; }
+@font-face { font-family: 'Noto Bangla Narrow'; font-weight: 700; font-display: swap; src: url('/fonts/noto-bengali-narrow-700.woff2') format('woff2'); unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D; }
+@font-face { font-family: 'Bangla Label'; font-weight: 700; font-display: swap; src: url('/fonts/noto-bengali-label.woff2') format('woff2'); }
+/* System fonts drawn at the width of ours, so text does not move when ours arrive. */
+@font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); size-adjust: 112%; ascent-override: 86%; descent-override: 23%; line-gap-override: 0%; }
+@font-face { font-family: 'Barlow Fallback'; font-weight: 700; src: local('Arial Bold'), local('Arial'); size-adjust: 72%; ascent-override: 139%; descent-override: 28%; line-gap-override: 0%; }
+
+:root {
+  color-scheme: light dark;
+
+  --brand: #2563ff;
+  --ink: #0b0e14;
+  --night-card: #151a24;
+  --night-border: #384256;
+  --night-muted: #b4bdcb;
+  --night-link: #9dbbff;
+  --live: #15703a;
+  --sos: #d9121f;
+
+  --page: #ffffff;
+  --panel: #f2f4f7;
+  --line: #e1e6ed;
+  --edge: #858c98;
+  --text: #0b0e14;
+  --muted: #545c69;
+  --soft: #eaf0ff;
+  --link: #1746d1;
+  --notice: #7a4300;
+  --notice-soft: #fff3da;
+
+  --sans: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;
+  --display: 'Barlow Condensed', 'Barlow Fallback', 'Arial Narrow', sans-serif;
+
+  --r-button: 16px;
+  --r-card: 20px;
+  --r-panel: 28px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --wide: 75rem;
+  --gap: clamp(4.5rem, 10vw, 8.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0e14;
+    --panel: #151a24;
+    --line: #2c3547;
+    --edge: #8e98a8;
+    --text: #f5f7fa;
+    --muted: #b4bdcb;
+    --soft: #1b2a52;
+    --link: #9dbbff;
+    --notice: #ffd27a;
+    --notice-soft: #33270f;
+  }
+}
+
+:lang(bn) {
+  --sans: 'Montserrat', 'Noto Bangla', 'Montserrat Fallback', system-ui, sans-serif;
+  --display: 'Barlow Condensed', 'Noto Bangla Narrow', 'Barlow Fallback', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 500 1.0625rem/1.6 var(--sans);
+  overflow-wrap: break-word;
+}
+li, dd, a {
+  overflow-wrap: anywhere;
+}
+:lang(bn) body, body:lang(bn) { line-height: 1.75; }
+
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; line-height: 1.02; text-wrap: balance; overflow-wrap: anywhere; }
+h1:lang(bn), h2:lang(bn), h3:lang(bn) { line-height: 1.3; }
+h1 { font-size: clamp(3rem, 1.9rem + 5.2vw, 6.25rem); }
+h2 { font-size: clamp(2.375rem, 1.8rem + 2.7vw, 4rem); }
+h3 { font-size: clamp(1.75rem, 1.5rem + 1.1vw, 2.375rem); line-height: 1.1; }
+h1:lang(bn) { font-size: clamp(2.5rem, 1.7rem + 3.8vw, 4.75rem); }
+h2:lang(bn) { font-size: clamp(2rem, 1.6rem + 2vw, 3.125rem); }
+
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+img, svg { display: block; max-width: 100%; }
+strong { font-weight: 700; }
+
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+.on-dark :focus-visible { outline-color: #fff; }
+
+.wrap { width: 100%; max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.muted { color: var(--muted); }
+
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 20; padding: 0.75rem 1.25rem; border-radius: var(--r-button); background: var(--brand); color: #fff; font-weight: 700; }
+.skip:focus { top: 0.5rem; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  max-width: 100%; min-height: 3.5rem; padding: 0.75rem 1.75rem; border: 1px solid transparent; border-radius: var(--r-button);
+  background: var(--brand); color: #fff; font: 700 1rem/1.25 var(--sans); text-align: center; text-decoration: none;
+}
+a.button:hover { background: #1746d1; }
+.button.quiet { background: transparent; border-color: var(--edge); color: inherit; }
+a.button.quiet:hover { background: rgb(133 140 152 / 0.2); }
+/* Not a link yet: what will be here, without looking like something to press. */
+.button.waiting { background: rgb(255 255 255 / 0.14); border: 1px dashed rgb(255 255 255 / 0.6); color: #fff; }
+
+/* A fact the owner has not given yet. */
+.unknown { padding: 0.1em 0.35em; border: 1px dashed currentcolor; border-radius: 6px; background: var(--notice-soft); color: var(--notice); font-weight: 700; }
+
+.on-dark { color: #fff; --muted: var(--night-muted); --link: var(--night-link); --edge: #8e98a8; }

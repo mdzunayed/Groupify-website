@@ -1,0 +1,79 @@
+---
+import logo from '../assets/brand/logo-horizontal-on-dark.svg?url';
+import { downloadHref } from '../config/site';
+import { chrome, type Lang } from '../content/chrome';
+
+interface Props { lang: Lang; path: string; hasBangla: boolean }
+const { lang, path, hasBangla } = Astro.props;
+const t = chrome[lang];
+const base = lang === 'bn' ? '/bn' : '';
+const links = [
+  { href: `${base}/#features`, label: t.features },
+  { href: `${base}/safety/`, label: t.safety, page: '/safety/' },
+  { href: `${base}/help/`, label: t.help, page: '/help/' },
+];
+const english = path, bangla = hasBangla ? `/bn${path}` : '/bn/';
+---
+<header class="on-dark">
+  <div class="wrap bar">
+    <a class="logo" href={`${base}/`}><img src={logo} alt={t.home} width="132" height="30" /></a>
+    <nav class="links" aria-label={t.mainNav}>
+      {links.map((l) => <a href={l.href} aria-current={l.page === path ? 'page' : undefined}>{l.label}</a>)}
+      <span class="lang" role="group" aria-label={t.language}>
+        <a href={english} lang="en" hreflang="en" aria-label="EN, English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+        <a class="bn" href={bangla} lang="bn" hreflang="bn" aria-current={lang === 'bn' ? 'true' : undefined}>বাংলা</a>
+      </span>
+    </nav>
+    <a class="button download" href={downloadHref(lang)}>{t.download}</a>
+    <details class="fold">
+      <summary aria-label={t.menu}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 7h16M4 12h16M4 17h16" /><path class="shut" d="M6 6l12 12M18 6L6 18" /></svg></summary>
+      <nav aria-label={t.menu}>
+        {links.map((l) => <a href={l.href} aria-current={l.page === path ? 'page' : undefined}>{l.label}</a>)}
+        <span class="lang" role="group" aria-label={t.language}>
+          <a href={english} lang="en" hreflang="en" aria-label="EN, English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          <a class="bn" href={bangla} lang="bn" hreflang="bn" aria-current={lang === 'bn' ? 'true' : undefined}>বাংলা</a>
+        </span>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // The menu works without this. It only closes the menu after a choice, a tap elsewhere or Escape.
+  const fold = document.querySelector<HTMLDetailsElement>('.fold');
+  if (fold) {
+    addEventListener('click', (event) => {
+      const at = event.target as Element;
+      if (fold.open && (!fold.contains(at) || at.closest('a'))) fold.open = false;
+    });
+    addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !fold.open) return;
+      fold.open = false;
+      fold.querySelector('summary')?.focus();
+    });
+  }
+</script>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: var(--ink); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-height: 4.5rem; }
+  .logo { flex: none; margin-right: auto; padding-block: 0.5rem; }
+  .logo img { width: clamp(6.75rem, 30vw, 8.25rem); height: auto; }
+  .links { display: none; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-right: 0.75rem; }
+  .links a, .fold nav a { color: #fff; font-weight: 700; font-size: 1rem; text-decoration: none; }
+  .links > a { padding: 0.625rem 0.875rem; }
+  a:hover, a[aria-current] { text-decoration: underline !important; text-decoration-thickness: 3px !important; text-decoration-color: var(--brand) !important; text-underline-offset: 0.45em; }
+  .lang { display: inline-flex; margin-left: 0.5rem; border-left: 1px solid var(--night-border); padding-left: 0.5rem; }
+  .lang a { padding: 0.625rem 0.5rem; }
+  .bn { font-family: 'Bangla Label', var(--sans); }
+  .download { min-height: 2.75rem; padding: 0.5rem 1.125rem; font-size: 1rem; }
+  .fold summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 14px; cursor: pointer; list-style: none; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold[open] .open, .fold:not([open]) .shut { display: none; }
+  .fold nav { position: absolute; inset: 100% 0 auto; display: grid; padding: 0.5rem var(--gutter) 1.5rem; background: var(--ink); border-top: 1px solid var(--night-border); max-height: calc(100vh - 4.5rem); overflow: auto; }
+  .fold nav > a { padding: 0.875rem 0; font-size: 1.25rem; }
+  .fold .lang { margin: 0.75rem 0 0; padding: 0; border: 0; gap: 1.25rem; }
+  .fold .lang a { padding: 0.75rem 0; font-size: 1.125rem; }
+  @media (max-width: 22rem) { .bar { gap: 0.375rem; } .download { padding-inline: 0.875rem; } }
+  @media (min-width: 56rem) { .links { display: flex; } .fold { display: none; } }
+</style>

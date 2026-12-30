@@ -1,0 +1,168 @@
+---
+import AfterDeletion from '../components/AfterDeletion.astro';
+import DataTable from '../components/DataTable.astro';
+import Fact from '../components/Fact.astro';
+import MailTo from '../components/MailTo.astro';
+import { site } from '../config/site';
+import Doc from '../layouts/Doc.astro';
+
+const { keep, voice, notifications, loginMethod } = site;
+const contents = [
+  ['summary', 'In short'], ['who', 'Who we are'], ['collect', 'What we collect and why'], ['location', 'Location, in detail'],
+  ['receivers', 'Who else receives data'], ['keep', 'How long we keep it'], ['deletion', 'After you delete your account'],
+  ['rights', 'Your choices and rights'], ['security', 'How we protect data'], ['age', 'Minimum age'], ['website', 'This website'],
+  ['changes', 'Changes to this policy'], ['bangla', 'বাংলা সারাংশ'],
+] as const;
+
+const login: string[][] = {
+  sms: [['Phone number', 'You sign in', 'Send you a login code by SMS']],
+  email: [['Email address', 'You sign in', 'Send you a login code by email']],
+  none: [],
+  '[LOGIN METHOD]': [['[LOGIN METHOD]', 'You sign in', 'Prove that the account is yours']],
+}[loginMethod];
+
+const collected = [
+  ['Name, username and password', 'You create an account', 'Your account and signing in. The password is stored only as a protected hash, so we cannot read it.'],
+  ...login,
+  ['Rider name, rider type, vehicle description and profile picture', 'You add them in Settings. The vehicle description and picture are optional.', 'Your profile. Members of your communities see your rider name, role and picture. Until you add a rider name, they see the name you signed up with. Only you see your vehicle description.'],
+  ['Precise location, with accuracy and time. While you are live, also speed and direction.', 'You share on a ride or on the way to one', 'Show you to your group, work out the distance you rode, and add your last position to an SOS'],
+  ['Minutes and distance left to the meeting point', 'You tap On my way', 'Show the riders who are going when you will arrive'],
+  ['Communities and roles, rides, routes, meeting points, and whether you are going, late or here', 'You use communities and rides', 'Run the group and the ride'],
+  ['Chat messages, announcements, and when they were delivered and read', 'You use ride chat', 'Deliver messages and show who has seen them'],
+  ['SOS alerts, your last shared location if there is one, whose app showed the alert, and when it was resolved', 'You or your group use SOS', 'Alert the riders on the ride'],
+  ['Reports: whom or what you report, the reason, your words, and a copy of the reported message', 'You report a rider or a message', 'Check the report and act on it'],
+  ['The riders you block', 'You block somebody', 'Hide their chat messages from you'],
+  ['Which version of the terms you accepted, and when', 'You create an account, or the terms change', 'Show that you accepted them'],
+  ...(voice ? [['Your voice', 'You tap to talk', 'Sent live to the riders who have the talk screen open. It is encrypted on the way, and Groupify does not record it.']] : []),
+  ...(notifications ? [['Notification token of your phone', 'You sign in on a phone', 'Send ride, chat and SOS notifications']] : []),
+  ['Network address and technical logs', 'You use the service', 'Security, stopping abuse and fixing errors'],
+];
+
+const receivers = [
+  ['<a href="https://www.geoapify.com/privacy-policy/">Geoapify</a>', 'Place search text, the middle of the map you look at, route stops, your position and the meeting point when you are on the way, and your network address. Never your name or a ride id.', 'Place search and road routes'],
+  ['<a href="https://openfreemap.org/privacy/">OpenFreeMap</a>', 'Which map areas your phone opens, and your network address', 'Map pictures'],
+  ...(notifications ? [['<a href="https://firebase.google.com/support/privacy">Google Firebase</a>', 'Notification token, installation ID, ride title, community name, and ride and community ids', 'Notifications']] : []),
+  ...(voice ? [['<a href="https://www.agora.io/en/privacy-policy/">Agora</a>', 'Live voice, network address, device and network information, and a channel id made from the ride id', 'Push-to-talk']] : []),
+  [site.hosting, 'Everything Groupify stores', 'Runs our servers'],
+];
+
+const times = [
+  ['Live positions, and all positions on the way to the meeting point', 'Only in our server\'s memory. They go when you stop or the ride ends.'],
+  ['Saved ride positions', `${keep.positionsDays} days after they were recorded`],
+  ['Ride chat', `${keep.chatDays} days after the ride`],
+  ['Rides, routes and distances', `${keep.ridesMonths} months after the ride`],
+  ['SOS records', `${keep.sosMonths} months after the SOS was resolved. The location in them goes with your saved positions, after ${keep.positionsDays} days.`],
+  ['Planned rides that never began', `${keep.plansMonths} months after they should have started`],
+  ['Reports', `${keep.reportsMonths} months after we closed them`],
+  ['Ordinary logs and backups', `${keep.logsDays} days`],
+  ['Your account, profile, communities, saved routes, blocked riders and accepted terms', 'While you have an account. There is no fixed end date before that.'],
+];
+---
+<Doc title="Groupify Privacy Policy" path="/privacy/" updated={site.updated.privacy} contents={contents} dataRules
+  description="What data the Groupify app collects, why, who receives it, how long it is kept and how to delete it.">
+  <section id="summary">
+    <h2>In short</h2>
+    <ul>
+      <li>Groupify collects your precise location to show you to your ride group, also in the background and with the screen off.</li>
+      <li>Location sharing starts only when you start it. You can stop it at any time.</li>
+      <li>We show no ads and never sell your data.</li>
+      <li>Saved ride positions are deleted after {keep.positionsDays} days.</li>
+      <li>You can <a href="/delete-account/">delete your account</a> and your data, in the app or by email.</li>
+    </ul>
+  </section>
+
+  <section id="who">
+    <h2>Who we are</h2>
+    <p>The Groupify app and this website are run by <Fact value={site.developerName} />, <Fact value={site.address} />. For any question about privacy, write to <MailTo subject="Privacy question" />.</p>
+  </section>
+
+  <section id="collect">
+    <h2>What we collect and why</h2>
+    <DataTable caption="Data that Groupify collects" head={['Data', 'When', 'Why']} rows={collected} />
+    <p>Groupify has no ads and uses no advertising ID. We do not sell data. The app does not read your contacts, your SMS messages or your files. It receives only the profile picture you choose.</p>
+  </section>
+
+  <section id="location">
+    <h2>Location, in detail</h2>
+    <p class="important">Groupify collects precise location data in the background and while your screen is off, so that your group still sees you when your phone is in a pocket.</p>
+    <h3>When it starts</h3>
+    <p>Sharing starts only after you tap On my way, I'm here, Start Ride, Join Ride or Share, and after your phone has allowed Groupify to use your location. If you refuse, you can still be on the ride.</p>
+    <ul>
+      <li>I'm here first checks on your phone how far you are from the meeting point. Only “here”, and whether your phone confirmed it, is sent. Live sharing then begins when the ride starts.</li>
+      <li>If Groupify was closed during a ride and you had not tapped Stop, sharing goes on when you open the app again. The app tells you.</li>
+    </ul>
+    <h3>While it runs</h3>
+    <p>On Android, sharing continues in the background and with the screen off. A notification stays visible the whole time, unless you have turned off Groupify's notifications. Android then shows it only in its list of active apps.</p>
+    <h3>Who sees you</h3>
+    <ul>
+      <li>During a ride: the riders on that ride.</li>
+      <li>On the way to the meeting point: the riders who are going, and the ride's Leaders and Co-leaders.</li>
+      <li>Never the public.</li>
+    </ul>
+    <h3>On the way to the meeting point</h3>
+    <p>Your phone sends no position while you are within 300 metres of where you tapped On my way. The positions it sends after that are not saved in our database.</p>
+    <h3>When it ends</h3>
+    <p>Sharing ends when you tap Stop, leave the ride or sign out, or when the ride ends. If the ride never starts, sharing on the way ends by itself, two hours after the meeting time, or after the planned start if there is no meeting time.</p>
+    <h3>Without signal</h3>
+    <p>Your phone keeps your ride positions encrypted and sends them when the connection is back. Your group sees where you were last. If the ride has ended by then, the waiting positions are deleted from your phone.</p>
+  </section>
+
+  <section id="receivers">
+    <h2>Who else receives data</h2>
+    <DataTable caption="Services that receive data" head={['Service', 'Receives', 'Why']} rows={receivers} />
+    <p>Some of these services process data outside Bangladesh. Each name links to the service's own privacy policy.</p>
+    <p>“Open in maps” sends the meeting point to the maps app you choose. It does not send your position, your name or the name of the ride.</p>
+    <p>We may give data to authorities when the law requires it.</p>
+  </section>
+
+  <section id="keep">
+    <h2>How long we keep it</h2>
+    <DataTable caption="How long Groupify keeps data" head={['Data', 'Kept for']} rows={times} />
+  </section>
+
+  <section id="deletion">
+    <h2>After you delete your account</h2>
+    <p>Your account closes at once. Nobody can sign in to it, and your location sharing stops. You can recover it for {keep.recoveryDays} days. After that, your personal data is erased.</p>
+    <AfterDeletion />
+  </section>
+
+  <section id="rights">
+    <h2>Your choices and rights</h2>
+    <ul>
+      <li>See and correct your profile in the app, under Settings.</li>
+      <li>Stop location sharing at any time with Stop.</li>
+      <li>Remove your own chat messages, leave a community, and block a rider in the app.</li>
+      <li>Change what Groupify may use, such as location, in your phone's settings.</li>
+      <li>Ask us for a copy of your data, or to correct or delete it.</li>
+      <li>Withdraw your consent. This does not change what happened before.</li>
+      <li>Complain to us, or to the data protection authority where you live.</li>
+    </ul>
+    <p>Write to <MailTo subject="My Groupify data" />. To delete your account, see <a href="/delete-account/">Delete your Groupify account</a>.</p>
+  </section>
+
+  <section id="security">
+    <h2>How we protect data</h2>
+    <p>The app talks to our servers over an encrypted connection. Passwords are stored only as protected hashes. Our servers check, for each request, that you belong to the community or the ride. No system is perfectly secure, so we cannot promise that nothing will ever go wrong.</p>
+  </section>
+
+  <section id="age">
+    <h2>Minimum age</h2>
+    <p>Groupify is for people aged {site.minimumAge} and over. If you think a younger person has an account, write to <MailTo subject="Account of a minor" />, and we will close it.</p>
+  </section>
+
+  <section id="website">
+    <h2>This website</h2>
+    <p>This website sets no cookies and has no analytics, ads or tracking. The company that hosts it may keep short access logs, with your network address, to keep it running and secure. If you email us, we use your message and address only to answer you.</p>
+  </section>
+
+  <section id="changes">
+    <h2>Changes to this policy</h2>
+    <p>When this policy changes, we update the date at the top. If a change affects how your data is used, we also say so in the app's update notes on Google Play before it applies.</p>
+  </section>
+
+  <section id="bangla" lang="bn">
+    <h2>বাংলা সারাংশ</h2>
+    <p>Groupify আপনার রাইডের দলকে দেখানোর জন্য আপনার সুনির্দিষ্ট লোকেশন সংগ্রহ করে, অ্যাপ ব্যাকগ্রাউন্ডে থাকলে বা স্ক্রিন বন্ধ থাকলেও। শেয়ার শুরু হয় কেবল আপনি শুরু করলে, আর যেকোনো সময় বন্ধ করতে পারেন। আমরা বিজ্ঞাপন দেখাই না, ডেটা বিক্রি করি না। আপনি অ্যাকাউন্ট ও ডেটা মুছে ফেলতে পারেন।</p>
+    <p>এটি শুধু একটি সারাংশ (খসড়া অনুবাদ)। ইংরেজি লেখাটিই প্রযোজ্য।</p>
+  </section>
+</Doc>

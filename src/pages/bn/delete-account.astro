@@ -1,0 +1,86 @@
+---
+import MailTo from '../../components/MailTo.astro';
+import { site } from '../../config/site';
+import Doc from '../../layouts/Doc.astro';
+
+const { keep } = site;
+const n = (value: number) => value.toLocaleString('bn-BD');
+const contents = [['in-app', 'অ্যাপ থেকে মুছুন'], ['by-email', 'অ্যাপ ছাড়া মুছুন'], ['what', 'কী মোছা হয়, কী থাকে'], ['part', 'শুধু কিছু ডেটা মুছুন']] as const;
+const template = 'Please delete my Groupify account and its data.\n\nMy username: \n\n(পাসওয়ার্ড কখনো পাঠাবেন না।)';
+---
+<Doc title="আপনার Groupify অ্যাকাউন্ট মুছুন" path="/delete-account/" lang="bn" hasBangla updated={site.updated.deleteAccount} contents={contents} dataRules
+  description="অ্যাপ থেকে বা ইমেইলে Groupify অ্যাকাউন্ট ও ডেটা কীভাবে মুছবেন, আর কী কী মোছা হয়।">
+  <Fragment slot="intro"><p>অ্যাপ থেকে অ্যাকাউন্ট মুছতে পারেন, অ্যাপ না থাকলে ইমেইলে। অ্যাকাউন্ট সঙ্গে সঙ্গে বন্ধ হয়। এরপর ডেটা মোছার আগে মত বদলানোর জন্য {n(keep.recoveryDays)} দিন সময় পান।</p></Fragment>
+
+  <section id="in-app">
+    <h2>অ্যাপ থেকে মুছুন</h2>
+    <ol>
+      <li><strong>Profile</strong>, তারপর <strong>Settings</strong> খুলুন।</li>
+      <li>“Your account” অংশে <strong>Delete account</strong> চাপুন।</li>
+      <li>পাসওয়ার্ড দিয়ে <strong>Continue</strong> চাপুন।</li>
+      <li><strong>Request deletion</strong> চাপুন।</li>
+    </ol>
+    <p>এরপর সব ডিভাইস থেকে সাইন আউট হয়ে যাবেন। {n(keep.recoveryDays)} দিনের মধ্যে মত বদলালে Groupify খুলে লগ ইন স্ক্রিনে <strong>Recover a deactivated account</strong> চাপুন।</p>
+  </section>
+
+  <section id="by-email">
+    <h2>অ্যাপ ছাড়া মুছুন</h2>
+    <p>“Delete my Groupify account” বিষয় লিখে আমাদের ইমেইল করুন এবং আপনার ইউজারনেম জানান।</p>
+    <p><MailTo class="button" label="অ্যাকাউন্ট মুছতে ইমেইল করুন" subject="Delete my Groupify account" body={template} /></p>
+    <p class="important">পাসওয়ার্ড কখনো আমাদের পাঠাবেন না।</p>
+    <h3>অ্যাকাউন্টটি আপনার কি না, কীভাবে যাচাই করি</h3>
+    <p>ইউজারনেম যে কেউ জানতে পারে, তাই মোছার আগে আমরা যাচাই করি। উত্তরে কয়েকটি প্রশ্ন করি, যার উত্তর অ্যাকাউন্টের মালিক দিতে পারেন, যেমন:</p>
+    <ul>
+      <li>কোন মাসে যোগ দিয়েছেন</li>
+      <li>আপনার কমিউনিটির নাম ও সেখানে আপনার ভূমিকা</li>
+      <li>আপনি ছিলেন এমন একটি রাইডের নাম ও তারিখ</li>
+    </ul>
+    <p>অ্যাপ এখনো থাকলে আরও দ্রুত উপায় আছে। আমরা একটি শব্দ পাঠাই, আপনি অল্প সময়ের জন্য Settings-এ সেটি নিজের রাইডার নাম হিসেবে দেন।</p>
+    <p>নিশ্চিত হতে না পারলে আমরা আপনাকে জানাই এবং অ্যাকাউন্ট মুছি না। অন্য কেউ অনুরোধ করে থাকলে {n(keep.recoveryDays)} দিনের ফিরিয়ে আনার সময়টিও আপনাকে সুরক্ষা দেয়।</p>
+  </section>
+
+  <section id="what">
+    <h2>কী মোছা হয়, কী থাকে</h2>
+    <p>অ্যাকাউন্ট সঙ্গে সঙ্গে বন্ধ হয়। কেউ সাইন ইন করতে পারে না, আর লোকেশন শেয়ার থেমে যায়। {n(keep.recoveryDays)} দিন পর আপনার ব্যক্তিগত ডেটা মুছে যায়।</p>
+    <h3>মুছে যায়</h3>
+    <ul>
+      <li>আপনার নাম, ইউজারনেম, পাসওয়ার্ড ও সাইন ইনের তথ্য</li>
+      <li>আপনার রাইডার প্রোফাইল, গাড়ির বিবরণ ও ছবিসহ</li>
+      <li>সংরক্ষিত রাইডের অবস্থান</li>
+      <li>আপনার রাখা রুট ও আমন্ত্রণ কোড</li>
+      <li>কমিউনিটির সদস্যপদ</li>
+      <li>আপনার চ্যাট বার্তার লেখা, আর পৌঁছানো ও পড়ার চিহ্ন</li>
+      <li>আপনি যাঁদের ব্লক করেছেন তাঁদের তালিকা, আর আপনার মেনে নেওয়া শর্তের তথ্য</li>
+      {site.notifications && <li>আপনার ফোনের নোটিফিকেশন টোকেন</li>}
+    </ul>
+    <h3>আপনার নাম ছাড়া থাকে</h3>
+    <ul>
+      <li>অন্যদের সঙ্গে করা রাইড, রুট ও চালানো দূরত্বসহ, রাইডের পর {n(keep.ridesMonths)} মাস পর্যন্ত</li>
+      <li>আপনার প্রতিটি চ্যাট বার্তার জায়গায় “Message removed”, রাইডের পর {n(keep.chatDays)} দিন পর্যন্ত</li>
+      <li>একটি SOS পাঠানো ও সমাধান হয়েছিল এই তথ্য, অবস্থান ছাড়া, সমাধানের পর {n(keep.sosMonths)} মাস পর্যন্ত</li>
+      <li>আপনি বা আপনার নামে কোনো রিপোর্ট হয়েছিল এই তথ্য, আপনার লেখা কথা ছাড়া, রিপোর্ট বন্ধ করার পর {n(keep.reportsMonths)} মাস পর্যন্ত</li>
+      <li>আপনার পরিকল্পিত যে রাইড শুরু হয়নি, সেটি শুরু হওয়ার কথা ছিল এমন সময়ের পর {n(keep.plansMonths)} মাস পর্যন্ত</li>
+      <li>আপনার শুরু করা কমিউনিটি। আপনি লিডার হলে সবচেয়ে পুরোনো কো-লিডার, তিনি না থাকলে সবচেয়ে পুরোনো সদস্য লিডার হন। কেউ না থাকলে কমিউনিটি বন্ধ হয়ে যায়।</li>
+    </ul>
+    <h3>যা বেশি সময় নিতে পারে</h3>
+    <ul>
+      <li>ব্যাকআপ ও সাধারণ লগ তৈরির {n(keep.logsDays)} দিনের মধ্যে মুছে যায়।</li>
+      <li>আপনার পাঠানো কোনো SOS খোলা থাকলে, একজন মানুষ দেখে সেটি বন্ধ করার পর আপনার ডেটা মোছা হয়।</li>
+      <li>আইন বা মামলার কারণে কোনো নির্দিষ্ট তথ্য রাখতে হলে, সেই দায়িত্ব শেষ না হওয়া পর্যন্ত রাখি।</li>
+    </ul>
+  </section>
+
+  <section id="part">
+    <h2>শুধু কিছু ডেটা মুছুন</h2>
+    <p>অ্যাকাউন্ট রেখেও কিছু ডেটা মুছতে পারেন।</p>
+    <ul>
+      <li><strong>প্রোফাইল ছবি:</strong> Settings-এ <strong>Remove</strong> চাপুন।</li>
+      <li><strong>গাড়ির বিবরণ:</strong> Settings-এ ঘরটি খালি করে <strong>Save details</strong> চাপুন।</li>
+      <li><strong>রাখা রুট:</strong> অ্যাপ থেকেই মুছুন।</li>
+      <li><strong>চ্যাট বার্তা:</strong> রাইডের চ্যাটে নিজের বার্তায় চাপ দিয়ে <strong>Remove message</strong> চাপুন।</li>
+      <li><strong>কমিউনিটি:</strong> কমিউনিটির মেনু থেকে <strong>Leave community</strong> চাপুন।</li>
+      <li><strong>সংরক্ষিত অবস্থান বা অন্য কিছু:</strong> ইউজারনেম আর কী মুছতে চান লিখে <MailTo subject="Delete some of my Groupify data" /> ঠিকানায় জানান। অ্যাকাউন্টটি আপনার কি না, একইভাবে যাচাই করি।</li>
+    </ul>
+    <p>সংরক্ষিত রাইডের অবস্থান {n(keep.positionsDays)} দিন পর নিজে থেকেও মুছে যায়। সব সময়সীমা <a href="/privacy/#keep" hreflang="en">গোপনীয়তা নীতিতে (ইংরেজি)</a> আছে।</p>
+  </section>
+</Doc>

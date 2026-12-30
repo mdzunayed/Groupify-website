@@ -1,0 +1,62 @@
+---
+import AfterDeletion from '../components/AfterDeletion.astro';
+import MailTo from '../components/MailTo.astro';
+import { site } from '../config/site';
+import Doc from '../layouts/Doc.astro';
+
+const contents = [
+  ['in-app', 'Delete it in the app'], ['by-email', 'Delete it without the app'], ['what', 'What is deleted and what stays'], ['part', 'Delete only some data'],
+] as const;
+const template = 'Please delete my Groupify account and its data.\n\nMy username: \n\n(Never send your password.)';
+---
+<Doc title="Delete your Groupify account" path="/delete-account/" hasBangla updated={site.updated.deleteAccount} contents={contents} dataRules
+  description="How to delete your Groupify account and its data, in the app or by email, and what is deleted.">
+  <Fragment slot="intro"><p>You can delete your account in the app, or by email if you no longer have the app. Your account closes at once. You then have {site.keep.recoveryDays} days to change your mind before your data is erased.</p></Fragment>
+
+  <section id="in-app">
+    <h2>Delete it in the app</h2>
+    <ol>
+      <li>Open <strong>Profile</strong>, then <strong>Settings</strong>.</li>
+      <li>Under “Your account”, tap <strong>Delete account</strong>.</li>
+      <li>Enter your password and tap <strong>Continue</strong>.</li>
+      <li>Tap <strong>Request deletion</strong>.</li>
+    </ol>
+    <p>You are then signed out on every device. To change your mind within {site.keep.recoveryDays} days, open Groupify and tap <strong>Recover a deactivated account</strong> on the log in screen.</p>
+  </section>
+
+  <section id="by-email">
+    <h2>Delete it without the app</h2>
+    <p>Email us with the subject “Delete my Groupify account”, and tell us your username.</p>
+    <p><MailTo class="button" label="Email us to delete my account" subject="Delete my Groupify account" body={template} /></p>
+    <p class="important">Never send us your password.</p>
+    <h3>How we check that the account is yours</h3>
+    <p>Anyone can know a username, so we check before we delete anything. We reply with a few questions that the owner of the account can answer, such as:</p>
+    <ul>
+      <li>the month you joined</li>
+      <li>the names of your communities, and your role in them</li>
+      <li>the title and date of a ride you were on</li>
+    </ul>
+    <p>If you still have the app, there is a quicker way. We send you a word, and you set it as your rider name in Settings for a moment.</p>
+    <p>If we cannot be sure, we tell you and do not delete the account. When we do close it, the {site.keep.recoveryDays}-day recovery period also protects you if somebody else asked.</p>
+  </section>
+
+  <section id="what">
+    <h2>What is deleted and what stays</h2>
+    <p>Your account closes at once. Nobody can sign in to it, and your location sharing stops. After {site.keep.recoveryDays} days, your personal data is erased.</p>
+    <AfterDeletion />
+  </section>
+
+  <section id="part">
+    <h2>Delete only some data</h2>
+    <p>You can keep your account and remove part of your data.</p>
+    <ul>
+      <li><strong>Profile picture:</strong> in Settings, tap <strong>Remove</strong>.</li>
+      <li><strong>Vehicle description:</strong> in Settings, clear the field and tap <strong>Save details</strong>.</li>
+      <li><strong>Saved routes:</strong> delete them in the app.</li>
+      <li><strong>A chat message:</strong> in the ride's chat, tap your message, then <strong>Remove message</strong>.</li>
+      <li><strong>A community:</strong> open its menu and tap <strong>Leave community</strong>.</li>
+      <li><strong>Saved positions or anything else:</strong> write to <MailTo subject="Delete some of my Groupify data" /> with your username, and say what to delete. We check that the account is yours in the same way.</li>
+    </ul>
+    <p>Saved ride positions are also deleted by themselves after {site.keep.positionsDays} days. The <a href="/privacy/#keep">privacy policy</a> lists every storage time.</p>
+  </section>
+</Doc>

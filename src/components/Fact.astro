@@ -1,0 +1,7 @@
+---
+/** A fact from src/config/site.ts. One that is still a [PLACEHOLDER] is marked. */
+import { isPlaceholder } from '../config/site';
+interface Props { value: string }
+const { value } = Astro.props;
+---
+{isPlaceholder(value) ? <span class="unknown">{value}</span> : value}
