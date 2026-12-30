@@ -3,7 +3,7 @@ import Fact from '../../components/Fact.astro';
 import MailTo from '../../components/MailTo.astro';
 import { site } from '../../config/site';
 import Doc from '../../layouts/Doc.astro';
-const contents = [['sign-in', 'সাইন ইন'], ['invite', 'আমন্ত্রণ কোড দিয়ে যোগ দেওয়া'], ['report', 'রাইডারকে রিপোর্ট বা ব্লক করা'], ['permission', 'লোকেশনের অনুমতি'], ['screen-off', 'স্ক্রিন বন্ধ হলে শেয়ার থেমে যায়'], ['notifications', 'নোটিফিকেশন'], ['maps', 'ফোনে রাখা ম্যাপ'], ['delete', 'অ্যাকাউন্ট মোছা'], ['contact', 'যোগাযোগ']] as const;
+const contents = [['sign-in', 'সাইন ইন'], ['invite', 'আমন্ত্রণ কোড দিয়ে যোগ দেওয়া'], ['report', 'রাইডারকে রিপোর্ট বা ব্লক করা'], ['permission', 'লোকেশনের অনুমতি'], ['leave', 'লোকেশন শেয়ার শেষ করা'], ['screen-off', 'স্ক্রিন বন্ধ হলে শেয়ার থেমে যায়'], ['notifications', 'নোটিফিকেশন'], ['maps', 'ফোনে রাখা ম্যাপ'], ['delete', 'অ্যাকাউন্ট মোছা'], ['contact', 'যোগাযোগ']] as const;
 const code = { sms: 'ফোনে SMS-এ আসা কোড', email: 'ইমেইলে আসা কোড', none: '', '[LOGIN METHOD]': '[LOGIN METHOD]' }[site.loginMethod];
 const days = site.keep.recoveryDays.toLocaleString('bn-BD');
 ---
@@ -38,13 +38,26 @@ const days = site.keep.recoveryDays.toLocaleString('bn-BD');
       <li><strong>Report message</strong>, <strong>Report rider</strong> বা <strong>Block rider</strong> চাপুন।</li>
       <li>রিপোর্টের জন্য একটি কারণ বেছে নিন। চাইলে কী হয়েছে লিখুন। তারপর <strong>Send report</strong> চাপুন।</li>
     </ol>
-    <p>আমরা প্রতিটি রিপোর্ট পড়ি। কে রিপোর্ট করেছেন তা অন্য রাইডার বা লিডারদের জানানো হয় না। কাউকে ব্লক করলে তাঁর চ্যাট বার্তা আর দেখবেন না। তবে রাইডের ম্যাপে একে অন্যকে দেখবেন, আর তাঁর SOS ও ঘোষণা আসবে, কারণ এগুলো নিরাপত্তার জন্য জরুরি। কারও সঙ্গে একেবারেই রাইড করতে না চাইলে রাইড বা কমিউনিটি ছেড়ে দিন। ব্লক তুলতে Settings থেকে <strong>Blocked riders</strong> খুলুন।</p>
+    <p>আমরা প্রতিটি রিপোর্ট পড়ি। কে রিপোর্ট করেছেন তা অন্য রাইডার বা লিডারদের জানানো হয় না। কাউকে ব্লক করলে তাঁর চ্যাট বার্তা আর দেখবেন না। তবে তাঁর SOS ও ঘোষণা আসবে, কারণ এগুলো নিরাপত্তার জন্য জরুরি। ব্লক করলেও একই রাইডের ম্যাপে তিনি আপনাকে দেখতে পান। রাইড ছেড়ে দিলে আর দেখতে পান না। তাঁর সঙ্গে আর রাইড করতে না চাইলে কমিউনিটি ছেড়ে দিন। ব্লক তুলতে Settings থেকে <strong>Blocked riders</strong> খুলুন।</p>
   </section>
 
   <section id="permission">
     <h2>লোকেশনের অনুমতি</h2>
-    <p>প্রথমবার শেয়ার শুরু করলে ফোন অনুমতি চায়। <strong lang="en">While using the app</strong> এবং <strong lang="en">Precise</strong> বেছে নিন। “Allow all the time” লাগে না।</p>
-    <p>রাইডে “Others can't see you” লেখা দেখলে <strong>Fix</strong> চাপুন। অথবা ফোনের সেটিংস থেকে Apps, Groupify, Permissions, Location খুলুন। ফোনের লোকেশন চালু আছে কি না তাও দেখুন। অনুমতি না দিলেও আপনি রাইডে থাকতে পারেন এবং অন্যদের দেখতে পারেন।</p>
+    <p>রাইডে যেতে ফোনের সুনির্দিষ্ট লোকেশন লাগে, কারণ রাইডে সবাই একে অন্যকে দেখতে পান। On my way, I'm here, Start Ride আর Join Ride কেবল লোকেশন চালু থাকলেই কাজ করে। Groupify-এর বাকি সবকিছু লোকেশন ছাড়াই চলে।</p>
+    <p>প্রথমবার সাইন ইন করার পর Groupify অনুমতি চায়, আর লোকেশন ছাড়া ওই বোতামগুলোর কোনোটি চাপলে আবার চায়। <strong lang="en">While using the app</strong> এবং <strong lang="en">Precise</strong> বেছে নিন। “Allow all the time” লাগে না।</p>
+    <p>“Location is off” বা “Your location is off” লেখা দেখলে <strong>Turn on</strong> চাপুন এবং ধাপগুলো অনুসরণ করুন। অথবা ফোনের সেটিংস থেকে Apps, Groupify, Permissions, Location খুলুন। ফোনের লোকেশন চালু আছে কি না তাও দেখুন।</p>
+    <p>রাইডের মাঝে লোকেশন বন্ধ হয়ে গেলেও আপনি রাইডে থাকেন, SOS আর চ্যাট কাজ করে। দল দেখে “Location off” আর আপনি শেষ কোথায় ছিলেন।</p>
+  </section>
+
+  <section id="leave">
+    <h2>লোকেশন শেয়ার শেষ করা</h2>
+    <p>রাইডে থাকা মানে রাইডের ম্যাপে থাকা। শেয়ার শেষ করতে রাইড ছাড়ুন:</p>
+    <ul>
+      <li><strong>রাইডের সময়:</strong> লাইভ ম্যাপের মেনু খুলুন, <strong>Leave ride</strong> চাপুন, তারপর নিশ্চিত করুন। Ride Info-তেও এটি আছে। রাইড লাইভ থাকলে আবার যোগ দিতে পারেন।</li>
+      <li><strong>আসার পথে:</strong> <strong>I'm not on my way</strong> চাপুন। আপনি রাইডে যাচ্ছেন, তা বদলায় না।</li>
+      <li><strong>যেতে না পারলে:</strong> <strong>Can't make it</strong> চাপুন।</li>
+    </ul>
+    <p>কয়েক সেকেন্ডের মধ্যে আপনি সবার ম্যাপ থেকে সরে যান। নেটওয়ার্ক না থাকলে ফোন সঙ্গে সঙ্গে শেয়ার থামায়, আর অন্যদের পরে জানায়। রাইড ছাড়তে ভুলে গেলে, ৪ ঘণ্টা এক জায়গায় থাকার পর ফোন নিজেই রাইড ছেড়ে দেয়।</p>
   </section>
 
   <section id="screen-off">
@@ -57,7 +70,7 @@ const days = site.keep.recoveryDays.toLocaleString('bn-BD');
       <li>রাইডের সময় ফোনের ব্যাটারি সেভার বন্ধ রাখুন।</li>
       <li>রাইডের সময় সাম্প্রতিক অ্যাপের তালিকা থেকে Groupify সরিয়ে দেবেন না।</li>
     </ol>
-    <p>ফোন ও Android সংস্করণ অনুযায়ী নাম আলাদা হতে পারে। শেয়ার থেমে গেলে Groupify আবার খুলুন। রাইড লাইভ থাকলে এবং আপনি Stop না চাপলে শেয়ার আবার চলবে।</p>
+    <p>ফোন ও Android সংস্করণ অনুযায়ী নাম আলাদা হতে পারে। শেয়ার থেমে গেলে Groupify আবার খুলুন। আপনি রাইডে থাকলে শেয়ার আবার চলবে।</p>
   </section>
 
   <section id="notifications">

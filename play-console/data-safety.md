@@ -1,7 +1,8 @@
 # Data safety form
 
 Answers for Play Console > App content > Data safety, in the order of the form. Checked on 30 December 2026 against the code on
-`feature/release-fixes` and the merged manifest of a release build made that day. Google's page: [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469).
+`feature/release-fixes` and the merged manifest of a release build made that day. The location rows were changed on 31 December 2026 for the app
+in which location is required for a ride (ADR-091, `feature/location-required`). **Use them together with that app, not with an older one.** Google's page: [Data safety](https://support.google.com/googleplay/android-developer/answer/10787469).
 
 **Do not submit this yet.** Decide the points at the end first, and put the server online. If login codes by SMS or email come later, or voice or notifications
 are switched on, change this file, `src/config/site.ts` and the privacy policy together.
@@ -22,8 +23,8 @@ are switched on, change this file, `src/config/site.ts` and the privacy policy t
 
 | Data type | Collected | Shared | Memory only | Required or optional | Purposes | Proof in the code |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Location:** Approximate location | Yes | **Yes** (Geoapify, decision 1) | No | Optional | App functionality | A rider may allow only approximate location. Map searches send the middle of the map: `mobile/lib/widgets/place_search.dart` |
-| **Location:** Precise location | Yes | **Yes** (Geoapify, decision 1) | No. Saved for 30 days. Positions on the way to the meeting point are memory only | Optional | App functionality | `backend/src/tracking/location-sample.service.ts`, `backend/src/realtime/live-positions.service.ts`, `mobile/lib/live/on_the_way.dart`, `mobile/lib/api/road_router.dart` |
+| **Location:** Approximate location | Yes | **Yes** (Geoapify, decision 1) | No | **Required** | App functionality | Android gives it together with the precise one, and a ride needs that. Map searches send the middle of the map: `mobile/lib/widgets/place_search.dart` |
+| **Location:** Precise location | Yes | **Yes** (Geoapify, decision 1) | No. Saved for 30 days. Positions from before the ride starts are memory only | **Required** | App functionality | `mobile/lib/live/location_ready.dart`, `backend/src/tracking/location-sample.service.ts`, `backend/src/realtime/live-positions.service.ts`, `mobile/lib/live/on_the_way.dart`, `mobile/lib/api/road_router.dart` |
 | **Personal info:** Name | Yes | No | No | Required | App functionality, Account management | `development-identity.service.ts` (`displayName`), `backend/src/profiles/profile-text.service.ts` |
 | **Personal info:** Email address | **No** today | No | – | – | – | Changes to Yes if login codes go by email |
 | **Personal info:** User IDs (username, account id) | Yes | No | No | Required | App functionality, Account management, Fraud prevention, security and compliance | `development-identity.service.ts` |
@@ -43,6 +44,10 @@ fitness, emails, SMS, videos, music, other audio, files, calendar, contacts, app
 other performance data. There is no analytics, advertising or crash reporting package in `mobile/pubspec.yaml`, and the merged manifest
 has no advertising ID permission.
 
+**Why location is Required.** Google asks for Required when the main function of the app needs the data. Groupify's is that a group sees each
+other on one map during a ride. On my way, I'm here, Start Ride and Join Ride work only with precise location on, and a rider who is on a ride
+cannot turn it off without leaving the group's sight. Riders who refuse can still use communities, plans, routes and their profile.
+
 Everyone's group sees data such as names, chat and live location. Google does not call that sharing when the user starts it and expects it.
 
 ## 3. Decisions for you
@@ -58,4 +63,3 @@ Everyone's group sees data such as names, chat and live location. Google does no
    key (`mobile/lib/live/voice_agora.dart`). So "encrypted in transit" stays Yes with voice on. The server makes the key and Agora issues the
    app certificate it comes from, so this is not end-to-end encryption against Agora; do not call it that. **It has not been tried with a real
    Agora project.** Do that on two phones before voice goes into a release. I found no Agora page with ready answers for this form.
-5. **Required or optional for location.** Optional is right because a rider who refuses can still join, chat and see the others.

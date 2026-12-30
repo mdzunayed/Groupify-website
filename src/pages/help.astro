@@ -3,7 +3,7 @@ import Fact from '../components/Fact.astro';
 import MailTo from '../components/MailTo.astro';
 import { site } from '../config/site';
 import Doc from '../layouts/Doc.astro';
-const contents = [['sign-in', 'Signing in'], ['invite', 'Joining with an invite code'], ['report', 'Reporting or blocking a rider'], ['permission', 'Location permission'], ['screen-off', 'Sharing stops with the screen off'], ['notifications', 'Notifications'], ['maps', 'Saved maps'], ['delete', 'Deleting your account'], ['contact', 'Contact']] as const;
+const contents = [['sign-in', 'Signing in'], ['invite', 'Joining with an invite code'], ['report', 'Reporting or blocking a rider'], ['permission', 'Location permission'], ['leave', 'Ending location sharing'], ['screen-off', 'Sharing stops with the screen off'], ['notifications', 'Notifications'], ['maps', 'Saved maps'], ['delete', 'Deleting your account'], ['contact', 'Contact']] as const;
 const code = { sms: 'a code sent to your phone by SMS', email: 'a code sent to your email', none: '', '[LOGIN METHOD]': '[LOGIN METHOD]' }[site.loginMethod];
 ---
 <Doc title="Help" path="/help/" hasBangla contents={contents}
@@ -37,13 +37,26 @@ const code = { sms: 'a code sent to your phone by SMS', email: 'a code sent to y
       <li>Tap <strong>Report message</strong>, <strong>Report rider</strong> or <strong>Block rider</strong>.</li>
       <li>For a report, choose a reason. You can add what happened. Then tap <strong>Send report</strong>.</li>
     </ol>
-    <p>We read every report. The other rider and your leaders are not told who sent it. When you block somebody, you no longer see their chat messages. You still see each other on the ride map, and their SOS and announcements still arrive, because these matter for safety. To not ride with somebody at all, leave the ride or the community. To unblock, open Settings, then <strong>Blocked riders</strong>.</p>
+    <p>We read every report. The other rider and your leaders are not told who sent it. When you block somebody, you no longer see their chat messages. Their SOS and announcements still arrive, because these matter for safety. Blocking does not hide you from them on the map of a ride you are both on. Leaving the ride does. To not ride with them again, leave the community. To unblock, open Settings, then <strong>Blocked riders</strong>.</p>
   </section>
 
   <section id="permission">
     <h2>Location permission</h2>
-    <p>Your phone asks the first time you start sharing. Choose <strong>While using the app</strong> and <strong>Precise</strong>. Groupify does not need “Allow all the time”.</p>
-    <p>If the ride says “Others can't see you”, tap <strong>Fix</strong>. Or open your phone's settings, then Apps, Groupify, Permissions, Location. Also check that location is switched on for the phone itself. If you say no, you can still be on the ride and see the others.</p>
+    <p>You need your phone's precise location to go on a ride, because everyone on a ride can see each other. On my way, I'm here, Start Ride and Join Ride work only with it. The rest of Groupify works without it.</p>
+    <p>Groupify asks after you sign in for the first time, and again when you tap one of those buttons without a location. Choose <strong>While using the app</strong> and <strong>Precise</strong>. Groupify does not need “Allow all the time”.</p>
+    <p>If Groupify says “Location is off” or “Your location is off”, tap <strong>Turn on</strong> and follow the steps. Or open your phone's settings, then Apps, Groupify, Permissions, Location. Also check that location is switched on for the phone itself.</p>
+    <p>If your location goes off during a ride, you stay on the ride, and SOS and chat still work. Your group sees “Location off” and where you were last.</p>
+  </section>
+
+  <section id="leave">
+    <h2>Ending location sharing</h2>
+    <p>Being on a ride means being on its map. To end it, leave the ride:</p>
+    <ul>
+      <li><strong>During a ride:</strong> open the menu on the live map, tap <strong>Leave ride</strong> and confirm. It is under Ride Info too. You can join again while the ride is live.</li>
+      <li><strong>On the way:</strong> tap <strong>I'm not on my way</strong>. You are still going to the ride.</li>
+      <li><strong>If you do not go:</strong> tap <strong>Can't make it</strong>.</li>
+    </ul>
+    <p>You are gone from every rider's map within a few seconds. Without signal your phone stops at once and tells the others later. If you forget to leave, your phone leaves the ride for you after you have stood still for 4 hours.</p>
   </section>
 
   <section id="screen-off">
@@ -56,7 +69,7 @@ const code = { sms: 'a code sent to your phone by SMS', email: 'a code sent to y
       <li>Turn off the phone's battery saver during the ride.</li>
       <li>Do not swipe Groupify away from the list of recent apps while you ride.</li>
     </ol>
-    <p>The names differ between phones and Android versions. If sharing did stop, open Groupify again. It goes on if the ride is still live and you did not tap Stop.</p>
+    <p>The names differ between phones and Android versions. If sharing did stop, open Groupify again. It goes on if you are still on the ride.</p>
   </section>
 
   <section id="notifications">

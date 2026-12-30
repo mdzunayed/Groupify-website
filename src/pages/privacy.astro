@@ -25,11 +25,12 @@ const collected = [
   ['Name, username and password', 'You create an account', 'Your account and signing in. The password is stored only as a protected hash, so we cannot read it.'],
   ...login,
   ['Rider name, rider type, vehicle description and profile picture', 'You add them in Settings. The vehicle description and picture are optional.', 'Your profile. Members of your communities see your rider name, role and picture. Until you add a rider name, they see the name you signed up with. Only you see your vehicle description.'],
-  ['Precise location, with accuracy and time. While you are live, also speed and direction.', 'You share on a ride or on the way to one', 'Show you to your group, work out the distance you rode, and add your last position to an SOS'],
+  ['Precise location, with accuracy and time. While you are live, also speed and direction.', 'You are on a ride, on the way to one or waiting at its meeting point', 'Show you to your group, work out the distance you rode, and add your last position to an SOS'],
+  ['That your phone has no location', 'Your location is off during a ride, or on the way to one', 'Tell your group why they see only where you were last'],
   ['Minutes and distance left to the meeting point', 'You tap On my way', 'Show the riders who are going when you will arrive'],
   ['Communities and roles, rides, routes, meeting points, and whether you are going, late or here', 'You use communities and rides', 'Run the group and the ride'],
   ['Chat messages, announcements, and when they were delivered and read', 'You use ride chat', 'Deliver messages and show who has seen them'],
-  ['SOS alerts, your last shared location if there is one, whose app showed the alert, and when it was resolved', 'You or your group use SOS', 'Alert the riders on the ride'],
+  ['SOS alerts, your last location if there is one, whose app showed the alert, and when it was resolved', 'You or your group use SOS', 'Alert the riders on the ride'],
   ['Reports: whom or what you report, the reason, your words, and a copy of the reported message', 'You report a rider or a message', 'Check the report and act on it'],
   ['The riders you block', 'You block somebody', 'Hide their chat messages from you'],
   ['Which version of the terms you accepted, and when', 'You create an account, or the terms change', 'Show that you accepted them'],
@@ -39,7 +40,7 @@ const collected = [
 ];
 
 const receivers = [
-  ['<a href="https://www.geoapify.com/privacy-policy/">Geoapify</a>', 'Place search text, the middle of the map you look at, route stops, your position and the meeting point when you are on the way, and your network address. Never your name or a ride id.', 'Place search and road routes'],
+  ['<a href="https://www.geoapify.com/privacy-policy/">Geoapify</a>', 'Place search text, the middle of the map you look at, route stops, your position and the meeting point when you are on the way, but not the area where you tapped On my way, and your network address. Never your name or a ride id.', 'Place search and road routes'],
   ['<a href="https://openfreemap.org/privacy/">OpenFreeMap</a>', 'Which map areas your phone opens, and your network address', 'Map pictures'],
   ...(notifications ? [['<a href="https://firebase.google.com/support/privacy">Google Firebase</a>', 'Notification token, installation ID, ride title, community name, and ride and community ids', 'Notifications']] : []),
   ...(voice ? [['<a href="https://www.agora.io/en/privacy-policy/">Agora</a>', 'Live voice, network address, device and network information, and a channel id made from the ride id', 'Push-to-talk']] : []),
@@ -47,7 +48,7 @@ const receivers = [
 ];
 
 const times = [
-  ['Live positions, and all positions on the way to the meeting point', 'Only in our server\'s memory. They go when you stop or the ride ends.'],
+  ['Live positions, all positions from before the ride starts, and that your location is off', 'Only in our server\'s memory. They go when you leave or the ride ends.'],
   ['Saved ride positions', `${keep.positionsDays} days after they were recorded`],
   ['Ride chat', `${keep.chatDays} days after the ride`],
   ['Rides, routes and distances', `${keep.ridesMonths} months after the ride`],
@@ -64,7 +65,8 @@ const times = [
     <h2>In short</h2>
     <ul>
       <li>Groupify collects your precise location to show you to your ride group, also in the background and with the screen off.</li>
-      <li>Location sharing starts only when you start it. You can stop it at any time.</li>
+      <li>Sharing starts only when you tap On my way, I'm here, Start Ride or Join Ride. It ends when you leave the ride or the ride ends.</li>
+      <li>Going on a ride needs your precise location, because everyone on a ride can see each other. The rest of Groupify works without it.</li>
       <li>We show no ads and never sell your data.</li>
       <li>Saved ride positions are deleted after {keep.positionsDays} days.</li>
       <li>You can <a href="/delete-account/">delete your account</a> and your data, in the app or by email.</li>
@@ -86,23 +88,30 @@ const times = [
     <h2>Location, in detail</h2>
     <p class="important">Groupify collects precise location data in the background and while your screen is off, so that your group still sees you when your phone is in a pocket.</p>
     <h3>When it starts</h3>
-    <p>Sharing starts only after you tap On my way, I'm here, Start Ride, Join Ride or Share, and after your phone has allowed Groupify to use your location. If you refuse, you can still be on the ride.</p>
+    <p>Sharing starts only when you tap On my way, I'm here, Start Ride or Join Ride, and after your phone has allowed Groupify to use your precise location.</p>
     <ul>
-      <li>I'm here first checks on your phone how far you are from the meeting point. Only “here”, and whether your phone confirmed it, is sent. Live sharing then begins when the ride starts.</li>
-      <li>If Groupify was closed during a ride and you had not tapped Stop, sharing goes on when you open the app again. The app tells you.</li>
+      <li>I'm here also checks on your phone how far you are from the meeting point, and sends whether your phone confirmed that you are there.</li>
+      <li>If Groupify was closed while you were on a ride, sharing goes on when you open the app again. The app tells you.</li>
     </ul>
+    <h3>If you refuse</h3>
+    <p>You can use Groupify without your location: your communities, ride plans, routes and profile. You cannot go on a ride without it, because everyone on a ride can see each other. If you switch your location off during a ride, you stay on it. Your group sees that your location is off and where you were last. SOS, chat and the route still work. After two minutes you no longer see where the others are, until your location is back.</p>
     <h3>While it runs</h3>
     <p>On Android, sharing continues in the background and with the screen off. A notification stays visible the whole time, unless you have turned off Groupify's notifications. Android then shows it only in its list of active apps.</p>
     <h3>Who sees you</h3>
     <ul>
       <li>During a ride: the riders on that ride.</li>
-      <li>On the way to the meeting point: the riders who are going, and the ride's Leaders and Co-leaders.</li>
+      <li>On the way to the meeting point and while you wait there: the riders who are going, and the ride's Leaders and Co-leaders.</li>
       <li>Never the public.</li>
     </ul>
-    <h3>On the way to the meeting point</h3>
-    <p>Your phone sends no position while you are within 300 metres of where you tapped On my way. The positions it sends after that are not saved in our database.</p>
+    <p>Blocking a rider does not hide you from them on the same ride. Leaving the ride does.</p>
+    <h3>Before the ride starts</h3>
+    <p>Your group sees you from the spot where you tap On my way. Tap it after you leave if you do not want to show your home. You stay on the map while you wait at the meeting point, until the ride starts and then during the ride. The positions from before the start are not saved in our database.</p>
     <h3>When it ends</h3>
-    <p>Sharing ends when you tap Stop, leave the ride or sign out, or when the ride ends. If the ride never starts, sharing on the way ends by itself, two hours after the meeting time, or after the planned start if there is no meeting time.</p>
+    <p>Sharing ends when you leave the ride or sign out, or when the ride ends. Before the start, I'm not on my way and Can't make it end it too. You are then gone from every rider's map within a few seconds. Without signal your phone stops at once and tells our server as soon as it can. Until then your group still sees where you were last.</p>
+    <ul>
+      <li>If you forget to leave a ride, your phone does it after you have stood still for 4 hours, and in any case 24 hours after it began to share on that ride. Not while your own SOS is active.</li>
+      <li>If a ride never starts, sharing ends by itself two hours after the meeting time, or after the planned start if there is no meeting time.</li>
+    </ul>
     <h3>Without signal</h3>
     <p>Your phone keeps your ride positions encrypted and sends them when the connection is back. Your group sees where you were last. If the ride has ended by then, the waiting positions are deleted from your phone.</p>
   </section>
@@ -130,7 +139,7 @@ const times = [
     <h2>Your choices and rights</h2>
     <ul>
       <li>See and correct your profile in the app, under Settings.</li>
-      <li>Stop location sharing at any time with Stop.</li>
+      <li>End location sharing at any time by leaving the ride. Before the start, tap I'm not on my way or Can't make it.</li>
       <li>Remove your own chat messages, leave a community, and block a rider in the app.</li>
       <li>Change what Groupify may use, such as location, in your phone's settings.</li>
       <li>Ask us for a copy of your data, or to correct or delete it.</li>
@@ -162,7 +171,7 @@ const times = [
 
   <section id="bangla" lang="bn">
     <h2>বাংলা সারাংশ</h2>
-    <p>Groupify আপনার রাইডের দলকে দেখানোর জন্য আপনার সুনির্দিষ্ট লোকেশন সংগ্রহ করে, অ্যাপ ব্যাকগ্রাউন্ডে থাকলে বা স্ক্রিন বন্ধ থাকলেও। শেয়ার শুরু হয় কেবল আপনি শুরু করলে, আর যেকোনো সময় বন্ধ করতে পারেন। আমরা বিজ্ঞাপন দেখাই না, ডেটা বিক্রি করি না। আপনি অ্যাকাউন্ট ও ডেটা মুছে ফেলতে পারেন।</p>
+    <p>Groupify আপনার রাইডের দলকে দেখানোর জন্য আপনার সুনির্দিষ্ট লোকেশন সংগ্রহ করে, অ্যাপ ব্যাকগ্রাউন্ডে থাকলে বা স্ক্রিন বন্ধ থাকলেও। শেয়ার শুরু হয় কেবল আপনি On my way, I'm here, Start Ride বা Join Ride চাপলে, আর শেষ হয় আপনি রাইড ছাড়লে বা রাইড শেষ হলে। রাইডে যেতে লোকেশন লাগে, Groupify-এর বাকি সবকিছু লোকেশন ছাড়াই চলে। আমরা বিজ্ঞাপন দেখাই না, ডেটা বিক্রি করি না। আপনি অ্যাকাউন্ট ও ডেটা মুছে ফেলতে পারেন।</p>
     <p>এটি শুধু একটি সারাংশ (খসড়া অনুবাদ)। ইংরেজি লেখাটিই প্রযোজ্য।</p>
   </section>
 </Doc>

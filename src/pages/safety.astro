@@ -14,7 +14,7 @@ const contents = [['sos', 'How SOS works'], ['limits', 'What SOS cannot do'], ['
     <ol>
       <li>Tap the red <strong>SOS</strong> button on the live map.</li>
       <li>Read what will be sent, then tap <strong>Send SOS</strong>.</li>
-      <li>The other riders on the ride see your SOS{site.notifications ? ' in the app, and get a notification if their phone allows it' : ' when Groupify is open on their phone'}. If you share your location, they see your last shared place.</li>
+      <li>The other riders on the ride see your SOS{site.notifications ? ' in the app, and get a notification if their phone allows it' : ' when Groupify is open on their phone'}. They also see where you were last, if your phone has a location.</li>
       <li>Your screen shows on how many riders' phones the SOS appeared.</li>
       <li>It stays active until a Leader or Co-leader marks it as resolved.</li>
     </ol>
@@ -28,7 +28,7 @@ const contents = [['sos', 'How SOS works'], ['limits', 'What SOS cannot do'], ['
       <li>Without signal it is not sent. Groupify keeps it on your phone and tries again while the app is open.</li>
       {!site.notifications && <li>A rider who has Groupify closed does not see it until they open the app.</li>}
       <li>“Shown on 3 riders' phones” does not mean that three people have read it, or that they are coming.</li>
-      <li>It has no location if you were not sharing one. Your last place can also be old.</li>
+      <li>It has no location if your phone had none on this ride. Your last place can also be old.</li>
     </ul>
     <p>If you can, also phone somebody in your group.</p>
   </section>
@@ -37,10 +37,11 @@ const contents = [['sos', 'How SOS works'], ['limits', 'What SOS cannot do'], ['
     <h2>Who sees your location</h2>
     <ul>
       <li><strong>During a ride:</strong> the riders on that ride.</li>
-      <li><strong>On the way to the meeting point:</strong> the riders who are going, and the ride's Leaders and Co-leaders.</li>
+      <li><strong>On the way to the meeting point and while you wait there:</strong> the riders who are going, and the ride's Leaders and Co-leaders.</li>
       <li><strong>Never:</strong> the public, or other members of your community who are not part of the ride.</li>
     </ul>
-    <p>Sharing goes on in the background and with the screen off, until you tap Stop, leave the ride or sign out, or until the ride ends. When you tap On my way, your phone sends no position within 300 metres of that place, so your group does not see where you live.</p>
+    <p>Everyone on a ride can see each other, also in the background and with the screen off, until you leave the ride or sign out, or until the ride ends. If you do not want to be seen, leave the ride. You are then gone from every rider's map within a few seconds.</p>
+    <p>Your group sees you from the spot where you tap On my way. Tap it after you leave if you do not want to show your home.</p>
     <p><a href="/privacy/#location">Read how Groupify uses location</a></p>
   </section>
 
@@ -60,6 +61,8 @@ const contents = [['sos', 'How SOS works'], ['limits', 'What SOS cannot do'], ['
 
   <section id="trouble">
     <h2>Problems with a person</h2>
-    <p>If somebody threatens, harasses or follows you, tap Stop to end your location sharing and leave the ride. You can <a href="/help/#report">report or block the rider</a> in the app, or write to <MailTo subject="Groupify report" />. Blocking does not hide you from each other on the ride map, so leave the ride too. If you are in danger, call {site.emergencyNumber}.</p>
+    <p>If you are in danger, call {site.emergencyNumber}.</p>
+    <p>If somebody threatens, harasses or follows you, <strong>leave the ride</strong>. That is what hides you from them. Open the menu on the live map, tap <strong>Leave ride</strong> and confirm. Before the start, tap <strong>Can't make it</strong> on the ride's page. Without signal your phone stops at once, but the others see where you were last until it has signal again.</p>
+    <p>Then <a href="/help/#report">report or block the rider</a> in the app, or write to <MailTo subject="Groupify report" />. Blocking alone does not hide you from them on a ride you are both on. To not ride with them again, leave the community.</p>
   </section>
 </Doc>

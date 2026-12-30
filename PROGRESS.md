@@ -15,7 +15,8 @@ Branch `feature/website`, from `feature/helmet-logo`; follow-up on `feature/rele
 
 - On 2026-12-30 the owner accepted the defaults for every open question and asked for all steps without stopping after Home.
 - The kit is in `design/groupify-website-kit/website-kit/`. The files the site uses are copied into `website/`, so the site does not need the kit.
-- The screenshots show the PTT button, which a release without voice no longer has. Take new ones before publishing. The text does not name push-to-talk until `voice` is on.
+- The pictures of the gathering, the way and the live ride are new since 2026-12-31: no Share, no Stop and no talk button. `01-home.png` and `09-home-dark.png` still show the PTT tile, which a release without voice no longer has. Take new ones before publishing. The text does not name push-to-talk until `voice` is on.
+- On 2026-12-31 the pages, Home and `play-console/` got the owner's new words about location (ADR-091): required for a ride, no Share or Stop, seen from the tap on On my way. **Publish them only together with the app that has the same words.** `mobile/test/location_words_test.dart` compares them.
 - Dark theme colours come from `mobile/lib/theme.dart`.
 - The Bangla pages are my draft. `banglaReviewed` stays false until the owner has read them.
 - `npm audit` lists `svgo` and what it uses. Astro runs it only while building, and only on our own files. The offered fix goes back to Astro 5, so it is left.

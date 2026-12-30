@@ -47,7 +47,7 @@ export const site = {
 
   /** Dates shown on the legal pages, as YYYY-MM-DD. */
   updated: {
-    privacy: '2026-12-30',
+    privacy: '2026-12-31',
     terms: '2026-12-30',
     communityRules: '2026-12-30',
     deleteAccount: '2026-12-30',
