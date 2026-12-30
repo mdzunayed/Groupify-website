@@ -14,7 +14,9 @@ export const site = {
   tagline: 'Move Together.',
 
   /** The person or company named in the Play Store listing. The two must be the same. */
-  developerName: '[DEVELOPER NAME]',
+  developerName: 'Md Zunayed',
+  /** The name in the footer links here. No link while this is null. */
+  developerUrl: 'https://www.linkedin.com/in/mdzunayed002/' as string | null,
   /** For support, forgotten passwords, privacy, reports and account deletion. */
   supportEmail: '[SUPPORT EMAIL]',
   address: '[ADDRESS]',

@@ -8,7 +8,6 @@ export const chrome = {
     getOnPlay: 'Get it on Google Play', comingSoon: 'Coming soon to Google Play',
     product: 'Product', helpGroup: 'Help', legal: 'Legal', helpCentre: 'Help centre', deleteAccount: 'Delete account', contact: 'Contact',
     privacy: 'Privacy policy', terms: 'Terms', rules: 'Community rules',
-    maps: 'Maps in the screenshots:', mapData: 'data from',
     draft: '',
   },
   bn: {
@@ -17,7 +16,6 @@ export const chrome = {
     getOnPlay: 'Google Play থেকে নিন', comingSoon: 'শিগগিরই Google Play-তে আসছে',
     product: 'অ্যাপ', helpGroup: 'সাহায্য', legal: 'আইনি তথ্য', helpCentre: 'সাহায্য কেন্দ্র', deleteAccount: 'অ্যাকাউন্ট মুছুন', contact: 'যোগাযোগ',
     privacy: 'গোপনীয়তা নীতি (ইংরেজি)', terms: 'শর্তাবলি (ইংরেজি)', rules: 'কমিউনিটির নিয়ম (ইংরেজি)',
-    maps: 'স্ক্রিনশটের মানচিত্র:', mapData: 'তথ্যসূত্র',
     draft: 'এই বাংলা পাতাটি এখনো খসড়া। কোনো পার্থক্য থাকলে ইংরেজি পাতাটিই ঠিক ধরুন।',
   },
 } as const;

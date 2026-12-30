@@ -30,14 +30,13 @@ const groups = [
       ))}
     </div>
     <div class="bottom">
-      <p>© {new Date().getFullYear()} <Fact value={site.developerName} /></p>
+      <p>© {new Date().getFullYear()} {site.developerUrl ? <a href={site.developerUrl} rel="me">{site.developerName}</a> : <Fact value={site.developerName} />}</p>
       <p class="more">
         {site.facebookUrl && <a href={site.facebookUrl}>Facebook</a>}
         {lang === 'en'
           ? <a class="bn" href={hasBangla ? `/bn${path}` : '/bn/'} lang="bn" hreflang="bn">বাংলা</a>
           : <a href={path} lang="en" hreflang="en">English</a>}
       </p>
-      <p class="maps">{t.maps} <a href="https://openfreemap.org" lang="en">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" lang="en">OpenMapTiles</a>, {t.mapData} <a href="https://www.openstreetmap.org/copyright" lang="en">OpenStreetMap</a></p>
     </div>
   </div>
 </footer>
@@ -55,6 +54,5 @@ const groups = [
   .bottom a { color: inherit; }
   .more { display: flex; gap: 1.5rem; margin-left: auto; }
   .bn { font-family: 'Bangla Label', var(--sans); font-weight: 700; }
-  .maps { flex-basis: 100%; }
   @media (min-width: 56rem) { .top { grid-template-columns: 2fr 1fr 1fr 1fr; } .brand { grid-column: auto; } }
 </style>
